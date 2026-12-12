@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QIQ-WW Hash-Bound Approval Receipt",
+  "description": "Cryptographic approval receipt required by Agent 04 (Email), Agent 07 (Proposals), Agent 10 (Site changes), and Agent 12 (Social publishing).",
+  "type": "object",
+  "required": [
+    "approval_id",
+    "agent_id",
+    "approver",
+    "approved_at",
+    "payload_sha256",
+    "audience_or_target",
+    "status"
+  ],
+  "properties": {
+    "approval_id": { "type": "string", "minLength": 4 },
+    "agent_id": { "type": "string" },
+    "approver": { "type": "string", "minLength": 2 },
+    "approved_at": { "type": "string", "minLength": 8 },
+    "payload_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "audience_or_target": { "type": "string", "minLength": 2 },
+    "status": { "type": "string", "enum": ["approved", "revoked", "expired", "published"] },
+    "provider_receipt_id": { "type": "string" }
+  }
+}

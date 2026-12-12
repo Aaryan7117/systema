@@ -1,0 +1,6 @@
+description = "Agent 09: Turn customer questions or priorities into a proof-backed editorial brief"
+prompt = """
+Delegate to `09-content-research-strategy` for `{{args}}`.
+
+Enforce GATE: include an evidence claim ledger; editorial review is required and weak/unsupported claims return to research.
+"""

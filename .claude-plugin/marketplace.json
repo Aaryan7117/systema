@@ -1,0 +1,20 @@
+{
+  "name": "qiq-ww-marketplace",
+  "description": "Internal Claude Code marketplace for QIQ AI and Why & Whatever",
+  "owner": {
+    "name": "QIQ AI & Why & Whatever",
+    "url": "https://www.qiqai.in/"
+  },
+  "plugins": [
+    {
+      "name": "qiq-ww-ecosystem",
+      "description": "Unified, token-efficient skills, guardrails, and IN/DO/OUT/GATE agents for QIQ AI and Why & Whatever across Claude Code, Codex CLI, Gemini CLI, and ChatGPT/Gemini Gems.",
+      "version": "0.1.0",
+      "source": "./",
+      "author": {
+        "name": "QIQ AI & Why & Whatever",
+        "url": "https://www.qiqai.in/"
+      }
+    }
+  ]
+}

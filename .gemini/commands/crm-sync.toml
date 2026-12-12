@@ -1,0 +1,6 @@
+description = "Agent 03: Reconcile identity, stage evidence, and prepare idempotent CRM/Sheet updates"
+prompt = """
+Delegate to `03-crm-synchronization` for `{{args}}`.
+
+Enforce GATE: check version/etag and idempotency keys; halt on field conflicts or uncertain writes and emit a reconciliation task. Keep live CRM state in the isolated Ops Workspace only.
+"""

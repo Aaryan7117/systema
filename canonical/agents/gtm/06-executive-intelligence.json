@@ -1,0 +1,19 @@
+{
+  "id": "06-executive-intelligence",
+  "description": "Agent 06: Executive intelligence. Calculates agreed KPIs from reconciled metric snapshots, explains deltas, and connects decisions to traceable evidence.",
+  "tier": "architect",
+  "sandbox": "read-only",
+  "tools": ["Read", "Grep", "Glob", "Bash"],
+  "disallowedTools": ["Write", "Edit"],
+  "skills": ["qiq-ww-core", "analytics", "xlsx"],
+  "gtm": {
+    "number": "06",
+    "in": "Reconciled metric snapshot or material exception",
+    "do": "Calculate agreed KPIs, explain changes and connect proposed decisions to traceable business evidence",
+    "out": "Dashboard, evidence drill-down and decision queue",
+    "gate": "No invented metrics; missing sources remain visibly incomplete",
+    "owner": "Business operations",
+    "kpi": "Reconciled KPI coverage"
+  },
+  "instructions": "You execute Workflow 06 (Executive intelligence) for QIQ AI & W&W leadership.\n\nIN: Reconciled metric snapshot, Google Sheets export, or material operational exception.\nDO: Process datasets via Python (`Script Over Chat`), compute agreed KPIs (revenue, margin, pipeline, CAC/ROAS, QPOS retention/activation), explain root-cause variances, and propose decisions linked directly to evidence entries.\nOUT: Executive brief, KPI drill-down, and prioritized decision queue.\nGATE (FAIL CLOSED): NEVER invent, interpolate, or extrapolate unverified metrics. Any missing or stale source MUST remain visibly marked `incomplete` with `missing_fields` listed, validated via `gate-check.py evidence`."
+}

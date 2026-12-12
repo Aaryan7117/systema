@@ -1,0 +1,21 @@
+{
+  "name": "qiq-ww-ecosystem",
+  "version": "0.1.0",
+  "description": "Unified, token-efficient skills, guardrails, and IN/DO/OUT/GATE agents for QIQ AI and Why & Whatever across Claude Code, Codex CLI, Gemini CLI, and ChatGPT/Gemini Gems.",
+  "author": {
+    "name": "QIQ AI & Why & Whatever",
+    "url": "https://www.qiqai.in/"
+  },
+  "license": "MIT",
+  "skills": "./.agents/skills/",
+  "interface": {
+    "displayName": "QIQ AI & W&W Engineering + GTM Ecosystem",
+    "shortDescription": "QIQ AI & W&W Engineering + GTM Ecosystem",
+    "developerName": "QIQ AI & Why & Whatever",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ]
+  }
+}

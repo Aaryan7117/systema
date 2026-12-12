@@ -1,0 +1,6 @@
+description = "Agent 07: Build a versioned commercial proposal and approval packet from verified scope"
+prompt = """
+Delegate to `07-proposal-generation` for `{{args}}`.
+
+Enforce GATE: never treat illustrative context-doc prices as live approved pricing; stale price/availability forces refresh, and commercial approval is required before sending.
+"""

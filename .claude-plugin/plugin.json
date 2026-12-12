@@ -1,0 +1,56 @@
+{
+  "name": "qiq-ww-ecosystem",
+  "description": "Unified, token-efficient skills, guardrails, and IN/DO/OUT/GATE agents for QIQ AI and Why & Whatever across Claude Code, Codex CLI, Gemini CLI, and ChatGPT/Gemini Gems.",
+  "version": "0.1.0",
+  "author": {
+    "name": "QIQ AI & Why & Whatever",
+    "url": "https://www.qiqai.in/"
+  },
+  "license": "MIT",
+  "skills": "./.agents/skills/",
+  "agents": [
+    "./.claude/agents/eng-architect.md",
+    "./.claude/agents/eng-builder.md",
+    "./.claude/agents/eng-judge.md",
+    "./.claude/agents/eng-scanner.md",
+    "./.claude/agents/eng-ui-designer.md",
+    "./.claude/agents/01-inbound-qualification.md",
+    "./.claude/agents/02-business-intent-monitoring.md",
+    "./.claude/agents/03-crm-synchronization.md",
+    "./.claude/agents/04-email-and-followup.md",
+    "./.claude/agents/05-sales-meeting-preparation.md",
+    "./.claude/agents/06-executive-intelligence.md",
+    "./.claude/agents/07-proposal-generation.md",
+    "./.claude/agents/08-linkedin-preparation.md",
+    "./.claude/agents/09-content-research-strategy.md",
+    "./.claude/agents/10-seo-intelligence.md",
+    "./.claude/agents/11-content-repurposing.md",
+    "./.claude/agents/12-approved-social-publishing.md"
+  ],
+  "commands": [
+    "./.claude/commands/content-brief.md",
+    "./.claude/commands/crm-sync.md",
+    "./.claude/commands/exec-brief.md",
+    "./.claude/commands/followup.md",
+    "./.claude/commands/intent.md",
+    "./.claude/commands/judge.md",
+    "./.claude/commands/linkedin-prep.md",
+    "./.claude/commands/meeting-prep.md",
+    "./.claude/commands/mockup.md",
+    "./.claude/commands/proposal.md",
+    "./.claude/commands/publish-social.md",
+    "./.claude/commands/qualify.md",
+    "./.claude/commands/repurpose.md",
+    "./.claude/commands/retro.md",
+    "./.claude/commands/seo-audit.md"
+  ],
+  "keywords": [
+    "qiq-ai",
+    "wandw",
+    "superpowers",
+    "ui-ux",
+    "n8n",
+    "gtm",
+    "security"
+  ]
+}

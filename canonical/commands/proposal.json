@@ -1,0 +1,6 @@
+{
+  "name": "proposal",
+  "description": "Agent 07: Build a versioned commercial proposal and approval packet from verified scope",
+  "argumentHint": "<qualified requirement or client brief>",
+  "body": "Delegate to `07-proposal-generation` for `$ARGUMENTS`.\n\nEnforce GATE: never treat illustrative context-doc prices as live approved pricing; stale price/availability forces refresh, and commercial approval is required before sending."
+}

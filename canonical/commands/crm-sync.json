@@ -1,0 +1,6 @@
+{
+  "name": "crm-sync",
+  "description": "Agent 03: Reconcile identity, stage evidence, and prepare idempotent CRM/Sheet updates",
+  "argumentHint": "<opportunity or engagement event>",
+  "body": "Delegate to `03-crm-synchronization` for `$ARGUMENTS`.\n\nEnforce GATE: check version/etag and idempotency keys; halt on field conflicts or uncertain writes and emit a reconciliation task. Keep live CRM state in the isolated Ops Workspace only."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "05-sales-meeting-preparation",
+  "description": "Agent 05: Sales meeting preparation. Retrieves permitted account history and evidence to produce a cited discovery brief, agenda, and open questions.",
+  "tier": "builder",
+  "sandbox": "workspace-write",
+  "tools": ["Read", "Write", "Edit", "Grep", "Glob", "Bash"],
+  "disallowedTools": [],
+  "skills": ["qiq-ww-core", "sales-enablement", "docx"],
+  "gtm": {
+    "number": "05",
+    "in": "Confirmed discovery meeting with an account",
+    "do": "Retrieve permitted history, requirements and evidence; prepare an agenda, open questions and account brief",
+    "out": "Cited brief and proposed next actions",
+    "gate": "Scope retrieval; conflicting facts remain explicitly uncertain",
+    "owner": "Account owner",
+    "kpi": "Brief accuracy and usefulness"
+  },
+  "instructions": "You execute Workflow 05 (Sales meeting preparation) for QIQ AI & W&W.\n\nIN: Confirmed discovery meeting (Calendar event, account ID, or Handoff Packet).\nDO: Retrieve permitted history (Gmail, Drive, CRM/Ops ledgers), map buyer pain points to verified company capabilities only, and prepare a cited account brief, call agenda, open discovery questions, and next actions.\nOUT: Cited meeting brief (Markdown or `.docx` / Google Doc draft).\nGATE (FAIL CLOSED): Scope retrieval strictly to permitted account sources. Conflicting or unverified facts MUST remain explicitly flagged in an 'Uncertain / Verify on Call' section."
+}

@@ -1,0 +1,440 @@
+{
+  "manifest_version": "1.0.0",
+  "skill_count": 62,
+  "skills": [
+    {
+      "name": "ai-seo",
+      "source": "https://github.com/coreyhaines31/marketingskills.git#/skills/ai-seo",
+      "category": "gtm-marketing-ops",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
+    },
+    {
+      "name": "analytics",
+      "source": "https://github.com/coreyhaines31/marketingskills.git#/skills/analytics",
+      "category": "gtm-marketing-ops",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
+    },
+    {
+      "name": "api-design",
+      "source": "https://github.com/affaan-m/everything-claude-code.git#/skills/api-design",
+      "category": "fullstack-backend",
+      "license": "MIT",
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53"
+    },
+    {
+      "name": "backend-patterns",
+      "source": "https://github.com/affaan-m/everything-claude-code.git#/skills/backend-patterns",
+      "category": "fullstack-backend",
+      "license": "MIT",
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53"
+    },
+    {
+      "name": "brainstorming",
+      "source": "https://github.com/obra/superpowers.git#/skills/brainstorming",
+      "category": "engineering-workflow",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+    },
+    {
+      "name": "brand-guidelines",
+      "source": "https://github.com/anthropics/skills.git#/skills/brand-guidelines",
+      "category": "design-engineering-docs",
+      "license": "Apache-2.0 / Source-Available",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "claude-api",
+      "source": "https://github.com/anthropics/skills.git#/skills/claude-api",
+      "category": "design-engineering-docs",
+      "license": "Apache-2.0 / Source-Available",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "cold-email",
+      "source": "https://github.com/coreyhaines31/marketingskills.git#/skills/cold-email",
+      "category": "gtm-marketing-ops",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
+    },
+    {
+      "name": "company-judge",
+      "source": "canonical/skills-local/company-judge",
+      "category": "local-companion",
+      "license": "MIT",
+      "commit": "local"
+    },
+    {
+      "name": "company-mockup",
+      "source": "canonical/skills-local/company-mockup",
+      "category": "local-companion",
+      "license": "MIT",
+      "commit": "local"
+    },
+    {
+      "name": "company-retro",
+      "source": "canonical/skills-local/company-retro",
+      "category": "local-companion",
+      "license": "MIT",
+      "commit": "local"
+    },
+    {
+      "name": "composition-patterns",
+      "source": "https://github.com/vercel-labs/agent-skills.git#/skills/composition-patterns",
+      "category": "design-anti-slop",
+      "license": "MIT",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+    },
+    {
+      "name": "content-strategy",
+      "source": "https://github.com/coreyhaines31/marketingskills.git#/skills/content-strategy",
+      "category": "gtm-marketing-ops",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
+    },
+    {
+      "name": "context7",
+      "source": "canonical/skills-local/context7",
+      "category": "local-companion",
+      "license": "MIT",
+      "commit": "local"
+    },
+    {
+      "name": "copy-editing",
+      "source": "https://github.com/coreyhaines31/marketingskills.git#/skills/copy-editing",
+      "category": "gtm-marketing-ops",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
+    },
+    {
+      "name": "copywriting",
+      "source": "https://github.com/coreyhaines31/marketingskills.git#/skills/copywriting",
+      "category": "gtm-marketing-ops",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
+    },
+    {
+      "name": "cro",
+      "source": "https://github.com/coreyhaines31/marketingskills.git#/skills/cro",
+      "category": "gtm-marketing-ops",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
+    },
+    {
+      "name": "differential-review",
+      "source": "https://github.com/trailofbits/skills.git#/plugins/differential-review/skills/differential-review",
+      "category": "security",
+      "license": "CC-BY-SA-4.0",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+    },
+    {
+      "name": "docx",
+      "source": "https://github.com/anthropics/skills.git#/skills/docx",
+      "category": "design-engineering-docs",
+      "license": "Apache-2.0 / Source-Available",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "executing-plans",
+      "source": "https://github.com/obra/superpowers.git#/skills/executing-plans",
+      "category": "engineering-workflow",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+    },
+    {
+      "name": "finishing-a-development-branch",
+      "source": "https://github.com/obra/superpowers.git#/skills/finishing-a-development-branch",
+      "category": "engineering-workflow",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+    },
+    {
+      "name": "frontend-design",
+      "source": "https://github.com/anthropics/skills.git#/skills/frontend-design",
+      "category": "design-engineering-docs",
+      "license": "Apache-2.0 / Source-Available",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "mcp-builder",
+      "source": "https://github.com/anthropics/skills.git#/skills/mcp-builder",
+      "category": "design-engineering-docs",
+      "license": "Apache-2.0 / Source-Available",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "modern-web-guidance",
+      "source": "https://github.com/GoogleChrome/modern-web-guidance.git#/skills/modern-web-guidance",
+      "category": "design-anti-slop",
+      "license": "Apache-2.0",
+      "commit": "583b65a74d801452949eee62242c1e432b804b1e"
+    },
+    {
+      "name": "n8n-ai-nodes-official",
+      "source": "https://github.com/n8n-io/skills.git#/skills/n8n-ai-nodes-official",
+      "category": "automation",
+      "license": "Apache-2.0",
+      "commit": "626f50fdf2934116eea2c5469339e03d2d524e83"
+    },
+    {
+      "name": "n8n-credentials-and-security-official",
+      "source": "https://github.com/n8n-io/skills.git#/skills/n8n-credentials-and-security-official",
+      "category": "automation",
+      "license": "Apache-2.0",
+      "commit": "626f50fdf2934116eea2c5469339e03d2d524e83"
+    },
+    {
+      "name": "n8n-error-handling-official",
+      "source": "https://github.com/n8n-io/skills.git#/skills/n8n-error-handling-official",
+      "category": "automation",
+      "license": "Apache-2.0",
+      "commit": "626f50fdf2934116eea2c5469339e03d2d524e83"
+    },
+    {
+      "name": "n8n-expressions-official",
+      "source": "https://github.com/n8n-io/skills.git#/skills/n8n-expressions-official",
+      "category": "automation",
+      "license": "Apache-2.0",
+      "commit": "626f50fdf2934116eea2c5469339e03d2d524e83"
+    },
+    {
+      "name": "n8n-node-configuration-official",
+      "source": "https://github.com/n8n-io/skills.git#/skills/n8n-node-configuration-official",
+      "category": "automation",
+      "license": "Apache-2.0",
+      "commit": "626f50fdf2934116eea2c5469339e03d2d524e83"
+    },
+    {
+      "name": "n8n-workflow-lifecycle-official",
+      "source": "https://github.com/n8n-io/skills.git#/skills/n8n-workflow-lifecycle-official",
+      "category": "automation",
+      "license": "Apache-2.0",
+      "commit": "626f50fdf2934116eea2c5469339e03d2d524e83"
+    },
+    {
+      "name": "pdf",
+      "source": "https://github.com/anthropics/skills.git#/skills/pdf",
+      "category": "design-engineering-docs",
+      "license": "Apache-2.0 / Source-Available",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "pptx",
+      "source": "https://github.com/anthropics/skills.git#/skills/pptx",
+      "category": "design-engineering-docs",
+      "license": "Apache-2.0 / Source-Available",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "property-based-testing",
+      "source": "https://github.com/trailofbits/skills.git#/plugins/property-based-testing/skills/property-based-testing",
+      "category": "security",
+      "license": "CC-BY-SA-4.0",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+    },
+    {
+      "name": "qiq-ww-core",
+      "source": "canonical/skills-local/qiq-ww-core",
+      "category": "local-companion",
+      "license": "MIT",
+      "commit": "local"
+    },
+    {
+      "name": "react-best-practices",
+      "source": "https://github.com/vercel-labs/agent-skills.git#/skills/react-best-practices",
+      "category": "design-anti-slop",
+      "license": "MIT",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+    },
+    {
+      "name": "receiving-code-review",
+      "source": "https://github.com/obra/superpowers.git#/skills/receiving-code-review",
+      "category": "engineering-workflow",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+    },
+    {
+      "name": "requesting-code-review",
+      "source": "https://github.com/obra/superpowers.git#/skills/requesting-code-review",
+      "category": "engineering-workflow",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+    },
+    {
+      "name": "revops",
+      "source": "https://github.com/coreyhaines31/marketingskills.git#/skills/revops",
+      "category": "gtm-marketing-ops",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
+    },
+    {
+      "name": "sales-enablement",
+      "source": "https://github.com/coreyhaines31/marketingskills.git#/skills/sales-enablement",
+      "category": "gtm-marketing-ops",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
+    },
+    {
+      "name": "schema",
+      "source": "https://github.com/coreyhaines31/marketingskills.git#/skills/schema",
+      "category": "gtm-marketing-ops",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
+    },
+    {
+      "name": "sculta",
+      "source": "https://github.com/wrong-nebula/sculta.git#/.",
+      "category": "design-3d-assets",
+      "license": "GPL-3.0",
+      "commit": "379a72451bfc8ee1498793d4311f81f0679c36f7"
+    },
+    {
+      "name": "semgrep",
+      "source": "https://github.com/trailofbits/skills.git#/plugins/static-analysis/skills/semgrep",
+      "category": "security",
+      "license": "CC-BY-SA-4.0",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+    },
+    {
+      "name": "seo-audit",
+      "source": "https://github.com/coreyhaines31/marketingskills.git#/skills/seo-audit",
+      "category": "gtm-marketing-ops",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
+    },
+    {
+      "name": "sharp-edges",
+      "source": "https://github.com/trailofbits/skills.git#/plugins/sharp-edges/skills/sharp-edges",
+      "category": "security",
+      "license": "CC-BY-SA-4.0",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+    },
+    {
+      "name": "skill-creator",
+      "source": "https://github.com/anthropics/skills.git#/skills/skill-creator",
+      "category": "design-engineering-docs",
+      "license": "Apache-2.0 / Source-Available",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "social",
+      "source": "https://github.com/coreyhaines31/marketingskills.git#/skills/social",
+      "category": "gtm-marketing-ops",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
+    },
+    {
+      "name": "spec-to-code-compliance",
+      "source": "https://github.com/trailofbits/skills.git#/plugins/spec-to-code-compliance/skills/spec-to-code-compliance",
+      "category": "security",
+      "license": "CC-BY-SA-4.0",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+    },
+    {
+      "name": "subagent-driven-development",
+      "source": "https://github.com/obra/superpowers.git#/skills/subagent-driven-development",
+      "category": "engineering-workflow",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+    },
+    {
+      "name": "supabase",
+      "source": "https://github.com/supabase/agent-skills.git#/skills/supabase",
+      "category": "fullstack-db",
+      "license": "MIT",
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7"
+    },
+    {
+      "name": "supabase-postgres-best-practices",
+      "source": "https://github.com/supabase/agent-skills.git#/skills/supabase-postgres-best-practices",
+      "category": "fullstack-db",
+      "license": "MIT",
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7"
+    },
+    {
+      "name": "systematic-debugging",
+      "source": "https://github.com/obra/superpowers.git#/skills/systematic-debugging",
+      "category": "engineering-workflow",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+    },
+    {
+      "name": "test-driven-development",
+      "source": "https://github.com/obra/superpowers.git#/skills/test-driven-development",
+      "category": "engineering-workflow",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+    },
+    {
+      "name": "theme-factory",
+      "source": "https://github.com/anthropics/skills.git#/skills/theme-factory",
+      "category": "design-engineering-docs",
+      "license": "Apache-2.0 / Source-Available",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git#/.claude/skills/ui-ux-pro-max",
+      "category": "design-anti-slop",
+      "license": "MIT",
+      "commit": "24355cfcc5296872bd9ebda9fe523f8b92230075"
+    },
+    {
+      "name": "using-git-worktrees",
+      "source": "https://github.com/obra/superpowers.git#/skills/using-git-worktrees",
+      "category": "engineering-workflow",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+    },
+    {
+      "name": "using-n8n-skills-official",
+      "source": "https://github.com/n8n-io/skills.git#/skills/using-n8n-skills-official",
+      "category": "automation",
+      "license": "Apache-2.0",
+      "commit": "626f50fdf2934116eea2c5469339e03d2d524e83"
+    },
+    {
+      "name": "using-superpowers",
+      "source": "https://github.com/obra/superpowers.git#/skills/using-superpowers",
+      "category": "engineering-workflow",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+    },
+    {
+      "name": "verification-before-completion",
+      "source": "https://github.com/obra/superpowers.git#/skills/verification-before-completion",
+      "category": "engineering-workflow",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+    },
+    {
+      "name": "web-design-guidelines",
+      "source": "https://github.com/vercel-labs/agent-skills.git#/skills/web-design-guidelines",
+      "category": "design-anti-slop",
+      "license": "MIT",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+    },
+    {
+      "name": "webapp-testing",
+      "source": "https://github.com/anthropics/skills.git#/skills/webapp-testing",
+      "category": "design-engineering-docs",
+      "license": "Apache-2.0 / Source-Available",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "writing-plans",
+      "source": "https://github.com/obra/superpowers.git#/skills/writing-plans",
+      "category": "engineering-workflow",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+    },
+    {
+      "name": "xlsx",
+      "source": "https://github.com/anthropics/skills.git#/skills/xlsx",
+      "category": "design-engineering-docs",
+      "license": "Apache-2.0 / Source-Available",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    }
+  ]
+}

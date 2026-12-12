@@ -1,0 +1,40 @@
+{
+  "notes": "Recommended MCP servers across harnesses. Keep ENABLE_TOOL_SEARCH=true so schemas load on demand without bloating Turn 1 context.",
+  "profiles": {
+    "core-dev": {
+      "context7": {
+        "command": "npx",
+        "args": ["-y", "@upstash/context7-mcp@latest"],
+        "description": "Live version-exact documentation for libraries and frameworks"
+      },
+      "playwright": {
+        "command": "npx",
+        "args": ["-y", "@playwright/mcp@latest"],
+        "description": "Real browser DOM inspection, mobile/desktop screenshots, and UI verification"
+      },
+      "sculta": {
+        "command": "npx",
+        "args": ["-y", "sculta-mcp"],
+        "description": "Optional headless 3D GLB + studio PNG generator (invoke via CLI/MCP only; GPL-3.0 boundary)"
+      }
+    },
+    "database": {
+      "supabase": {
+        "type": "http",
+        "url": "https://mcp.supabase.com/mcp",
+        "description": "Optional per-project Supabase schema, RLS, and migration verification"
+      }
+    },
+    "google-workspace": {
+      "google-workspace": {
+        "command": "uvx",
+        "args": ["workspace-mcp"],
+        "env": {
+          "GOOGLE_OAUTH_CLIENT_ID": "${GOOGLE_OAUTH_CLIENT_ID}",
+          "GOOGLE_OAUTH_CLIENT_SECRET": "${GOOGLE_OAUTH_CLIENT_SECRET}"
+        },
+        "description": "Pluggable Google Workspace adapter for Gmail, Docs, Sheets, Drive, and Calendar (Phase 4)"
+      }
+    }
+  }
+}

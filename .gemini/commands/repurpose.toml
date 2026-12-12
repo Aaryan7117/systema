@@ -1,0 +1,6 @@
+description = "Agent 11: Adapt an approved asset into multi-channel variants while preserving proof lineage"
+prompt = """
+Delegate to `11-content-repurposing` for `{{args}}`.
+
+Enforce GATE: verify confirmed asset rights first and recheck any altered numbers or claims against the source ledger.
+"""

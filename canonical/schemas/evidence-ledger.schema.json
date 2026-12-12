@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QIQ-WW Evidence Ledger Entry",
+  "description": "Verifiable claim/KPI ledger enforcing zero invented metrics, clients, or capabilities.",
+  "type": "object",
+  "required": [
+    "entry_id",
+    "claim",
+    "source_type",
+    "source_ref",
+    "captured_at",
+    "status"
+  ],
+  "properties": {
+    "entry_id": { "type": "string", "minLength": 4 },
+    "claim": { "type": "string", "minLength": 5 },
+    "source_type": {
+      "type": "string",
+      "enum": ["repo", "live-url", "crm", "analytics", "google-sheet", "google-doc", "client-approved"]
+    },
+    "source_ref": { "type": "string", "minLength": 3 },
+    "captured_at": { "type": "string", "minLength": 8 },
+    "status": { "type": "string", "enum": ["verified", "incomplete", "stale", "conflicting"] },
+    "missing_fields": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

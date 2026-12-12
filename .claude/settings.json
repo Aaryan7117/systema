@@ -1,0 +1,19 @@
+{
+  "env": {
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "70",
+    "ENABLE_TOOL_SEARCH": "true",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"import pathlib,subprocess,sys; p=pathlib.Path('scripts/sync-ecosystem.py'); sys.exit(subprocess.call([sys.executable,str(p),'--check']) if p.exists() else 0)\""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+"""Shared filesystem and harness-bootstrapping helpers for QIQ AI & W&W scripts."""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+ECOSYSTEM_ROOT = Path(__file__).resolve().parent.parent
+
+GITIGNORE_BLOCK_HEADER = "# --- QIQ-WW Ecosystem Hygiene ---"
+GITIGNORE_LINES = [
+    GITIGNORE_BLOCK_HEADER,
+    ".ecosystem/",
+    "company-ops/",
+    ".env",
+    ".env.*",
+    "!.env.example",
+    ".claude/settings.local.json",
+    ".codex/auth.json",
+    ".gemini/oauth_creds.json",
+]
+
+
+def is_link_or_junction(path: Path) -> bool:
+    return path.is_symlink() or (os.name == "nt" and hasattr(path, "is_junction") and path.is_junction())
+
+
+def copy_dir_clean(src: Path, dst: Path) -> None:
+    if dst.exists() or is_link_or_junction(dst):
+        if is_link_or_junction(dst):
+            dst.unlink()
+        else:
+            shutil.rmtree(dst)
+    shutil.copytree(src, dst)
+
+
+def link_or_copy_skills(src: Path, dst: Path, use_link: bool) -> str:
+    if dst.exists() or is_link_or_junction(dst):
+        if is_link_or_junction(dst):
+            dst.unlink()
+        else:
+            shutil.rmtree(dst)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if use_link:
+        if os.name == "nt":
+            res = subprocess.run(
+                ["cmd", "/c", "mklink", "/J", str(dst), str(src)],
+                capture_output=True,
+                text=True,
+            )
+            if res.returncode == 0:
+                return "junction"
+        else:
+            dst.symlink_to(src, target_is_directory=True)
+            return "symlink"
+    shutil.copytree(src, dst)
+    return "copied"
+
+
+def ensure_gitignore(target: Path, extra_lines: list[str] | None = None) -> None:
+    gi = target / ".gitignore"
+    existing = gi.read_text(encoding="utf-8") if gi.exists() else ""
+    if GITIGNORE_BLOCK_HEADER in existing:
+        return
+    lines = list(GITIGNORE_LINES)
+    if extra_lines:
+        lines.extend(extra_lines)
+    prefix = "" if not existing or existing.endswith("\n") else "\n"
+    gi.write_text(existing + prefix + "\n".join(lines) + "\n", encoding="utf-8", newline="\n")

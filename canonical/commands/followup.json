@@ -1,0 +1,6 @@
+{
+  "name": "followup",
+  "description": "Agent 04: Draft contextual follow-up email with policy/suppression checks and approval gate",
+  "argumentHint": "<opportunity or customer event>",
+  "body": "Delegate to `04-email-and-followup` for `$ARGUMENTS`.\n\nEnforce GATE: human approval receipt required before sending; any reply, opt-out, or bounce immediately stops follow-up."
+}

@@ -1,0 +1,6 @@
+description = "Agent 04: Draft contextual follow-up email with policy/suppression checks and approval gate"
+prompt = """
+Delegate to `04-email-and-followup` for `{{args}}`.
+
+Enforce GATE: human approval receipt required before sending; any reply, opt-out, or bounce immediately stops follow-up.
+"""

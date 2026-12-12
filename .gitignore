@@ -1,0 +1,25 @@
+# Runtime / Private Ops data (never commit client/sales data into toolkit)
+.ecosystem/
+company-ops/
+inbox/
+handoffs/
+receipts/
+approvals/
+evidence-ledgers/
+
+# Local caches & dependencies
+.cache/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Secrets & local overrides
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.codex/auth.json
+.gemini/oauth_creds.json

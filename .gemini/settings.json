@@ -1,0 +1,30 @@
+{
+  "contextFileName": "GEMINI.md",
+  "model": "gemini-2.5-pro",
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ],
+      "description": "Live version-exact documentation for libraries and frameworks"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "description": "Real browser DOM inspection, mobile/desktop screenshots, and UI verification"
+    },
+    "sculta": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "sculta-mcp"
+      ],
+      "description": "Optional headless 3D GLB + studio PNG generator (invoke via CLI/MCP only; GPL-3.0 boundary)"
+    }
+  }
+}

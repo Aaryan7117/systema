@@ -1,0 +1,97 @@
+{
+  "name": "qiq-ww-ecosystem",
+  "version": "0.1.0",
+  "description": "Unified, token-efficient skills, guardrails, and IN/DO/OUT/GATE agents for QIQ AI and Why & Whatever across Claude Code, Codex CLI, Gemini CLI, and ChatGPT/Gemini Gems.",
+  "author": "QIQ AI & Why & Whatever",
+  "contextFileName": "GEMINI.md",
+  "skills": [
+    ".agents/skills/ai-seo",
+    ".agents/skills/analytics",
+    ".agents/skills/api-design",
+    ".agents/skills/backend-patterns",
+    ".agents/skills/brainstorming",
+    ".agents/skills/brand-guidelines",
+    ".agents/skills/claude-api",
+    ".agents/skills/cold-email",
+    ".agents/skills/company-judge",
+    ".agents/skills/company-mockup",
+    ".agents/skills/company-retro",
+    ".agents/skills/composition-patterns",
+    ".agents/skills/content-strategy",
+    ".agents/skills/context7",
+    ".agents/skills/copy-editing",
+    ".agents/skills/copywriting",
+    ".agents/skills/cro",
+    ".agents/skills/differential-review",
+    ".agents/skills/docx",
+    ".agents/skills/executing-plans",
+    ".agents/skills/finishing-a-development-branch",
+    ".agents/skills/frontend-design",
+    ".agents/skills/mcp-builder",
+    ".agents/skills/modern-web-guidance",
+    ".agents/skills/n8n-ai-nodes-official",
+    ".agents/skills/n8n-credentials-and-security-official",
+    ".agents/skills/n8n-error-handling-official",
+    ".agents/skills/n8n-expressions-official",
+    ".agents/skills/n8n-node-configuration-official",
+    ".agents/skills/n8n-workflow-lifecycle-official",
+    ".agents/skills/pdf",
+    ".agents/skills/pptx",
+    ".agents/skills/property-based-testing",
+    ".agents/skills/qiq-ww-core",
+    ".agents/skills/react-best-practices",
+    ".agents/skills/receiving-code-review",
+    ".agents/skills/requesting-code-review",
+    ".agents/skills/revops",
+    ".agents/skills/sales-enablement",
+    ".agents/skills/schema",
+    ".agents/skills/sculta",
+    ".agents/skills/semgrep",
+    ".agents/skills/seo-audit",
+    ".agents/skills/sharp-edges",
+    ".agents/skills/skill-creator",
+    ".agents/skills/social",
+    ".agents/skills/spec-to-code-compliance",
+    ".agents/skills/subagent-driven-development",
+    ".agents/skills/supabase",
+    ".agents/skills/supabase-postgres-best-practices",
+    ".agents/skills/systematic-debugging",
+    ".agents/skills/test-driven-development",
+    ".agents/skills/theme-factory",
+    ".agents/skills/ui-ux-pro-max",
+    ".agents/skills/using-git-worktrees",
+    ".agents/skills/using-n8n-skills-official",
+    ".agents/skills/using-superpowers",
+    ".agents/skills/verification-before-completion",
+    ".agents/skills/web-design-guidelines",
+    ".agents/skills/webapp-testing",
+    ".agents/skills/writing-plans",
+    ".agents/skills/xlsx"
+  ],
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ],
+      "description": "Live version-exact documentation for libraries and frameworks"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "description": "Real browser DOM inspection, mobile/desktop screenshots, and UI verification"
+    },
+    "sculta": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "sculta-mcp"
+      ],
+      "description": "Optional headless 3D GLB + studio PNG generator (invoke via CLI/MCP only; GPL-3.0 boundary)"
+    }
+  }
+}

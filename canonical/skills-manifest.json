@@ -1,0 +1,153 @@
+{
+  "version": "1.0.0",
+  "notes": "Curated skill manifest aligned to SKILLS_SHORTLIST_REVIEW.md. Cherry-picks high-signal skills only; excludes bloated multi-hundred dumps and smart-contract-only plugins.",
+  "repos": [
+    {
+      "id": "superpowers",
+      "repo": "https://github.com/obra/superpowers.git",
+      "license": "MIT",
+      "category": "engineering-workflow",
+      "picks": [
+        { "source": "skills/using-superpowers", "target": "using-superpowers" },
+        { "source": "skills/brainstorming", "target": "brainstorming" },
+        { "source": "skills/writing-plans", "target": "writing-plans" },
+        { "source": "skills/executing-plans", "target": "executing-plans" },
+        { "source": "skills/test-driven-development", "target": "test-driven-development" },
+        { "source": "skills/systematic-debugging", "target": "systematic-debugging" },
+        { "source": "skills/verification-before-completion", "target": "verification-before-completion" },
+        { "source": "skills/requesting-code-review", "target": "requesting-code-review" },
+        { "source": "skills/receiving-code-review", "target": "receiving-code-review" },
+        { "source": "skills/using-git-worktrees", "target": "using-git-worktrees" },
+        { "source": "skills/finishing-a-development-branch", "target": "finishing-a-development-branch" },
+        { "source": "skills/subagent-driven-development", "target": "subagent-driven-development" }
+      ]
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "license": "MIT",
+      "category": "design-anti-slop",
+      "picks": [
+        { "source": ".claude/skills/ui-ux-pro-max", "target": "ui-ux-pro-max" }
+      ]
+    },
+    {
+      "id": "anthropics-skills",
+      "repo": "https://github.com/anthropics/skills.git",
+      "license": "Apache-2.0 / Source-Available",
+      "category": "design-engineering-docs",
+      "picks": [
+        { "source": "skills/frontend-design", "target": "frontend-design" },
+        { "source": "skills/webapp-testing", "target": "webapp-testing" },
+        { "source": "skills/brand-guidelines", "target": "brand-guidelines" },
+        { "source": "skills/theme-factory", "target": "theme-factory" },
+        { "source": "skills/mcp-builder", "target": "mcp-builder" },
+        { "source": "skills/claude-api", "target": "claude-api" },
+        { "source": "skills/skill-creator", "target": "skill-creator" },
+        { "source": "skills/docx", "target": "docx" },
+        { "source": "skills/pdf", "target": "pdf" },
+        { "source": "skills/pptx", "target": "pptx" },
+        { "source": "skills/xlsx", "target": "xlsx" }
+      ]
+    },
+    {
+      "id": "modern-web-guidance",
+      "repo": "https://github.com/GoogleChrome/modern-web-guidance.git",
+      "license": "Apache-2.0",
+      "category": "design-anti-slop",
+      "picks": [
+        { "source": "skills/modern-web-guidance", "target": "modern-web-guidance" }
+      ]
+    },
+    {
+      "id": "vercel-agent-skills",
+      "repo": "https://github.com/vercel-labs/agent-skills.git",
+      "license": "MIT",
+      "category": "design-anti-slop",
+      "picks": [
+        { "source": "skills/web-design-guidelines", "target": "web-design-guidelines" },
+        { "source": "skills/composition-patterns", "target": "composition-patterns" },
+        { "source": "skills/react-best-practices", "target": "react-best-practices" }
+      ]
+    },
+    {
+      "id": "sculta",
+      "repo": "https://github.com/wrong-nebula/sculta.git",
+      "license": "GPL-3.0",
+      "category": "design-3d-assets",
+      "notes": "GPL-3.0 boundary: invoke via CLI/MCP to output .glb/.png assets only; never embed Sculta source into proprietary binaries.",
+      "picks": [
+        { "source": ".", "target": "sculta", "filesOnly": ["SKILL.md", "llms.txt"] }
+      ]
+    },
+    {
+      "id": "supabase-skills",
+      "repo": "https://github.com/supabase/agent-skills.git",
+      "license": "MIT",
+      "category": "fullstack-db",
+      "picks": [
+        { "source": "skills/supabase-postgres-best-practices", "target": "supabase-postgres-best-practices" },
+        { "source": "skills/supabase", "target": "supabase" }
+      ]
+    },
+    {
+      "id": "ecc-cherrypick",
+      "repo": "https://github.com/affaan-m/everything-claude-code.git",
+      "license": "MIT",
+      "category": "fullstack-backend",
+      "notes": "Cherry-picked only 2 backend skills from 328+ repo to avoid routing degradation.",
+      "picks": [
+        { "source": "skills/api-design", "target": "api-design" },
+        { "source": "skills/backend-patterns", "target": "backend-patterns" }
+      ]
+    },
+    {
+      "id": "trailofbits-skills",
+      "repo": "https://github.com/trailofbits/skills.git",
+      "license": "CC-BY-SA-4.0",
+      "category": "security",
+      "picks": [
+        { "source": "plugins/sharp-edges/skills/sharp-edges", "target": "sharp-edges" },
+        { "source": "plugins/static-analysis/skills/semgrep", "target": "semgrep" },
+        { "source": "plugins/differential-review/skills/differential-review", "target": "differential-review" },
+        { "source": "plugins/property-based-testing/skills/property-based-testing", "target": "property-based-testing" },
+        { "source": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance", "target": "spec-to-code-compliance" }
+      ]
+    },
+    {
+      "id": "n8n-skills",
+      "repo": "https://github.com/n8n-io/skills.git",
+      "license": "Apache-2.0",
+      "category": "automation",
+      "picks": [
+        { "source": "skills/using-n8n-skills-official", "target": "using-n8n-skills-official" },
+        { "source": "skills/n8n-workflow-lifecycle-official", "target": "n8n-workflow-lifecycle-official" },
+        { "source": "skills/n8n-node-configuration-official", "target": "n8n-node-configuration-official" },
+        { "source": "skills/n8n-expressions-official", "target": "n8n-expressions-official" },
+        { "source": "skills/n8n-error-handling-official", "target": "n8n-error-handling-official" },
+        { "source": "skills/n8n-ai-nodes-official", "target": "n8n-ai-nodes-official" },
+        { "source": "skills/n8n-credentials-and-security-official", "target": "n8n-credentials-and-security-official" }
+      ]
+    },
+    {
+      "id": "marketingskills",
+      "repo": "https://github.com/coreyhaines31/marketingskills.git",
+      "license": "MIT",
+      "category": "gtm-marketing-ops",
+      "picks": [
+        { "source": "skills/seo-audit", "target": "seo-audit" },
+        { "source": "skills/ai-seo", "target": "ai-seo" },
+        { "source": "skills/schema", "target": "schema" },
+        { "source": "skills/copywriting", "target": "copywriting" },
+        { "source": "skills/copy-editing", "target": "copy-editing" },
+        { "source": "skills/cro", "target": "cro" },
+        { "source": "skills/content-strategy", "target": "content-strategy" },
+        { "source": "skills/social", "target": "social" },
+        { "source": "skills/sales-enablement", "target": "sales-enablement" },
+        { "source": "skills/cold-email", "target": "cold-email" },
+        { "source": "skills/revops", "target": "revops" },
+        { "source": "skills/analytics", "target": "analytics" }
+      ]
+    }
+  ]
+}

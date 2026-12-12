@@ -1,0 +1,6 @@
+{
+  "name": "mockup",
+  "description": "Create a fast clickable interactive UI concept stamped UNREVIEWED / SIMULATION",
+  "argumentHint": "<idea or screen description>",
+  "body": "Invoke the `company-mockup` and `eng-ui-designer` guidelines for `$ARGUMENTS`.\n\nEnsure:\n1. Anti-slop QIQ AI or W&W visual direction is applied.\n2. Every screen shows a clear `UNREVIEWED / SIMULATION — Mock Data Only` badge.\n3. Mock assets and simulated flows are listed in `MOCKUP.md` so nothing leaks into production unverified."
+}

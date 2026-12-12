@@ -1,0 +1,6 @@
+{
+  "name": "linkedin-prep",
+  "description": "Agent 08: Prepare permitted LinkedIn prospect research and human-led outreach drafts",
+  "argumentHint": "<approved account or contact>",
+  "body": "Delegate to `08-linkedin-preparation` for `$ARGUMENTS`.\n\nEnforce GATE: relationship engagement stays strictly human-led; never generate auto-DM or scraping bots."
+}

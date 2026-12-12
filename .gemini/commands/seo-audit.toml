@@ -1,0 +1,6 @@
+description = "Agent 10: Build an evidence-ranked SEO, AEO, schema, and CRO site-change backlog"
+prompt = """
+Delegate to `10-seo-intelligence` for `{{args}}`.
+
+Enforce GATE: approve all site changes before applying; absent services/inventory cannot imply availability.
+"""

@@ -1,0 +1,10 @@
+# Generated from canonical/ecosystem.config.json
+model = "gpt-5.4"
+model_reasoning_effort = "high"
+
+[features]
+skills = true
+
+[agents]
+max_concurrent_threads_per_session = 4
+default_subagent_model = "gpt-5.4-mini"

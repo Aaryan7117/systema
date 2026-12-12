@@ -1,0 +1,6 @@
+{
+  "name": "exec-brief",
+  "description": "Agent 06: Compute reconciled KPI brief, variance explanation, and evidence-linked decisions",
+  "argumentHint": "<metric snapshot, sheet, or KPI exception>",
+  "body": "Delegate to `06-executive-intelligence` for `$ARGUMENTS`.\n\nEnforce GATE: NEVER invent or extrapolate missing KPIs; mark missing sources visibly `incomplete` and validate entries with `python scripts/gate-check.py evidence <file>`."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "content-brief",
+  "description": "Agent 09: Turn customer questions or priorities into a proof-backed editorial brief",
+  "argumentHint": "<topic, question, or handoff packet>",
+  "body": "Delegate to `09-content-research-strategy` for `$ARGUMENTS`.\n\nEnforce GATE: include an evidence claim ledger; editorial review is required and weak/unsupported claims return to research."
+}

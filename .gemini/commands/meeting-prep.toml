@@ -1,0 +1,6 @@
+description = "Agent 05: Prepare cited sales discovery brief, agenda, and open questions"
+prompt = """
+Delegate to `05-sales-meeting-preparation` for `{{args}}`.
+
+Enforce GATE: retrieve only permitted sources and list any conflicting or unverified facts explicitly under 'Uncertain / Verify on Call'.
+"""

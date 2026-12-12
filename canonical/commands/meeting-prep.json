@@ -1,0 +1,6 @@
+{
+  "name": "meeting-prep",
+  "description": "Agent 05: Prepare cited sales discovery brief, agenda, and open questions",
+  "argumentHint": "<account name, calendar event, or handoff packet>",
+  "body": "Delegate to `05-sales-meeting-preparation` for `$ARGUMENTS`.\n\nEnforce GATE: retrieve only permitted sources and list any conflicting or unverified facts explicitly under 'Uncertain / Verify on Call'."
+}

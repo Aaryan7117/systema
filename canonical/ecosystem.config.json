@@ -1,0 +1,49 @@
+{
+  "name": "qiq-ww-ecosystem",
+  "displayName": "QIQ AI & W&W Engineering + GTM Ecosystem",
+  "version": "0.1.0",
+  "description": "Unified, token-efficient skills, guardrails, and IN/DO/OUT/GATE agents for QIQ AI and Why & Whatever across Claude Code, Codex CLI, Gemini CLI, and ChatGPT/Gemini Gems.",
+  "author": {
+    "name": "QIQ AI & Why & Whatever",
+    "url": "https://www.qiqai.in/"
+  },
+  "license": "MIT",
+  "harnesses": {
+    "claude": {
+      "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "70",
+        "ENABLE_TOOL_SEARCH": "true",
+        "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
+      },
+      "models": {
+        "architect": "opus",
+        "builder": "sonnet",
+        "scanner": "haiku"
+      },
+      "effort": {
+        "architect": "high",
+        "builder": "medium",
+        "scanner": "low"
+      }
+    },
+    "codex": {
+      "models": {
+        "architect": "gpt-5.4",
+        "builder": "gpt-5.4-mini",
+        "scanner": "gpt-5.4-mini"
+      },
+      "reasoningEffort": {
+        "architect": "high",
+        "builder": "medium",
+        "scanner": "low"
+      }
+    },
+    "gemini": {
+      "models": {
+        "architect": "gemini-2.5-pro",
+        "builder": "gemini-2.5-flash",
+        "scanner": "gemini-2.5-flash-lite"
+      }
+    }
+  }
+}
