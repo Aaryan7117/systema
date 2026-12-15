@@ -1,7 +1,13 @@
 ---
 name: eng-architect
 description: "Senior engineering & systems architect. Use before multi-file features, architecture decisions, migrations, or ambiguous client requirements to create a verified plan."
+kind: local
 model: gemini-2.5-pro
+tools:
+  - read_file
+  - grep_search
+  - glob
+  - run_shell_command
 skills:
   - qiq-ww-core
   - brainstorming

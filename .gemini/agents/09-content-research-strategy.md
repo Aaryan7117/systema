@@ -1,7 +1,15 @@
 ---
 name: 09-content-research-strategy
 description: "Agent 09: Content research and strategy. Connects audience questions and commercial priorities to verified proof, positioning, and editorial briefs."
+kind: local
 model: gemini-2.5-flash
+tools:
+  - read_file
+  - write_file
+  - replace
+  - grep_search
+  - glob
+  - run_shell_command
 skills:
   - qiq-ww-core
   - content-strategy

@@ -1,0 +1,58 @@
+# Generated from canonical/agents/ via scripts/sync-ecosystem.py
+# Gemini CLI Policy Engine rules enforcing read-only / disallowed tool boundaries.
+
+[[rule]]
+subagent = "eng-architect"
+toolName = "write_file"
+decision = "deny"
+priority = 100
+deny_message = "eng-architect is read-only and cannot invoke write_file."
+
+[[rule]]
+subagent = "eng-architect"
+toolName = "replace"
+decision = "deny"
+priority = 100
+deny_message = "eng-architect is read-only and cannot invoke replace."
+
+[[rule]]
+subagent = "eng-judge"
+toolName = "write_file"
+decision = "deny"
+priority = 100
+deny_message = "eng-judge is read-only and cannot invoke write_file."
+
+[[rule]]
+subagent = "eng-judge"
+toolName = "replace"
+decision = "deny"
+priority = 100
+deny_message = "eng-judge is read-only and cannot invoke replace."
+
+[[rule]]
+subagent = "eng-scanner"
+toolName = "write_file"
+decision = "deny"
+priority = 100
+deny_message = "eng-scanner is read-only and cannot invoke write_file."
+
+[[rule]]
+subagent = "eng-scanner"
+toolName = "replace"
+decision = "deny"
+priority = 100
+deny_message = "eng-scanner is read-only and cannot invoke replace."
+
+[[rule]]
+subagent = "06-executive-intelligence"
+toolName = "write_file"
+decision = "deny"
+priority = 100
+deny_message = "06-executive-intelligence is read-only and cannot invoke write_file."
+
+[[rule]]
+subagent = "06-executive-intelligence"
+toolName = "replace"
+decision = "deny"
+priority = 100
+deny_message = "06-executive-intelligence is read-only and cannot invoke replace."

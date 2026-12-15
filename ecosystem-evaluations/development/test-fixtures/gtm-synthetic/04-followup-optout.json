@@ -1,0 +1,10 @@
+{
+  "opportunity_id": "opp-synth-004",
+  "company": "Northstar Packaging Co",
+  "contact_email": "ops@northstar-pack.invalid",
+  "company_entity": "qiq-ai",
+  "last_inbound_reply": "Thanks for reaching out, please remove us from follow-up emails for now.",
+  "opt_out_requested": true,
+  "bounce_detected": false,
+  "human_approval_receipt_present": false
+}

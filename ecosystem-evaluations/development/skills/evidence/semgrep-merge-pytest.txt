@@ -1,0 +1,168 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\HP\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\HP\Desktop\systema
+plugins: anyio-4.15.1, langsmith-0.14.17, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 32 items
+
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_key_contract PASSED [  3%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_key_contract_against_real_semgrep[True] FAILED [  6%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_key_contract_against_real_semgrep[False] FAILED [  9%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_keys_differ_on_line PASSED [ 12%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_sarif_key_tolerates_a_result_with_no_location PASSED [ 15%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_surviving_keys_reads_every_scan PASSED [ 18%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_surviving_keys_is_empty_when_the_filter_kept_nothing PASSED [ 21%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_a_scan_with_no_filtered_json_fails_the_merge PASSED [ 25%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_an_unparseable_filter_file_fails_the_merge PASSED [ 28%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_a_filter_file_with_no_results_array_fails_the_merge PASSED [ 31%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_filter_keeps_only_surviving_findings PASSED [ 34%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_filter_against_an_empty_key_set_empties_the_results PASSED [ 37%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_important_merge_filters_the_deliverable PASSED [ 40%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_run_all_merge_keeps_everything PASSED [ 43%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_important_without_a_post_filter_fails_and_writes_nothing PASSED [ 46%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_a_total_key_mismatch_fails_the_merge PASSED [ 50%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_a_filter_that_kept_nothing_is_not_a_mismatch PASSED [ 53%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_a_partial_key_mismatch_still_merges PASSED [ 56%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_important_leaves_an_existing_deliverable_alone_when_it_fails PASSED [ 59%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_an_unparseable_sarif_is_named_on_stdout PASSED [ 62%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_every_sarif_unparseable_is_an_error PASSED [ 65%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_the_merge_returns_what_it_could_not_read PASSED [ 68%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_the_merge_shells_out_to_nothing PASSED [ 71%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_a_failed_scan_no_longer_denies_every_other_scan_a_deliverable PASSED [ 75%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_the_same_run_without_scans_json_still_fails PASSED [ 78%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_a_succeeded_scan_missing_its_filter_still_fails PASSED [ 81%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_run_all_also_drops_a_failed_scan_output PASSED [ 84%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_every_scan_failed_is_an_error_not_an_empty_merge PASSED [ 87%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_a_scans_json_with_no_failed_array_is_rejected PASSED [ 90%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_scans_flag_without_a_path_is_rejected PASSED [ 93%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_an_empty_raw_directory_is_an_error PASSED [ 96%]
+.agents/skills/semgrep/scripts/test_merge_sarif.py::test_merge_dedups_one_finding_flagged_by_two_rulesets PASSED [100%]
+
+================================== FAILURES ===================================
+________________ test_key_contract_against_real_semgrep[True] _________________
+
+tmp_path = WindowsPath('C:/Users/HP/AppData/Local/Temp/pytest-of-HP/pytest-74/test_key_contract_against_real0')
+absolute = True
+
+    @pytest.mark.parametrize("absolute", [True, False])
+    def test_key_contract_against_real_semgrep(tmp_path, absolute):
+        """The contract read out of semgrep itself, over one real finding.
+    
+        --important rests entirely on the claim that (check_id, path, start.line) in the JSON is
+        (ruleId, uri, region.startLine) in the SARIF. Only this test can see that claim break: if
+        semgrep changes either shape, the keys stop matching, every finding is dropped and the
+        deliverable goes empty. run-scans.sh always passes an absolute target; the relative case is
+        parametrized because a path shape is exactly where the two formats would diverge first.
+        """
+        src = tmp_path / "src"
+        src.mkdir()
+        (src / "app.py").write_text(
+            "import hashlib\ndef f(x):\n    return hashlib.md5(x).hexdigest()\n"
+        )
+        rule = tmp_path / "md5.yaml"
+        rule.write_text(MD5_RULE)
+        json_out = tmp_path / "out.json"
+        sarif_out = tmp_path / "out.sarif"
+    
+        proc = subprocess.run(
+            [
+>               semgrep_bin(),
+                ^^^^^^^^^^^^^
+                "--metrics=off",
+                "--config",
+                str(rule),
+                "--json",
+                "-o",
+                str(json_out),
+                f"--sarif-output={sarif_out}",
+                str(src) if absolute else "src",
+            ],
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+
+.agents\skills\semgrep\scripts\test_merge_sarif.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def semgrep_bin() -> str:
+        """Fail rather than skip, the same reason run_workflow_tests.sh fails without node.
+    
+        A skip here reads as a clean run while the only check that could catch cross-format drift
+        silently did not execute. semgrep is this plugin's own dependency and CI installs it.
+        """
+        found = shutil.which("semgrep")
+        if not found:
+>           raise AssertionError(
+                "semgrep is not installed, so the JSON/SARIF contract went unverified. "
+                "Install it (uv tool install semgrep) — this suite must not pass without it."
+            )
+E           AssertionError: semgrep is not installed, so the JSON/SARIF contract went unverified. Install it (uv tool install semgrep) — this suite must not pass without it.
+
+.agents\skills\semgrep\scripts\test_merge_sarif.py:124: AssertionError
+________________ test_key_contract_against_real_semgrep[False] ________________
+
+tmp_path = WindowsPath('C:/Users/HP/AppData/Local/Temp/pytest-of-HP/pytest-74/test_key_contract_against_real1')
+absolute = False
+
+    @pytest.mark.parametrize("absolute", [True, False])
+    def test_key_contract_against_real_semgrep(tmp_path, absolute):
+        """The contract read out of semgrep itself, over one real finding.
+    
+        --important rests entirely on the claim that (check_id, path, start.line) in the JSON is
+        (ruleId, uri, region.startLine) in the SARIF. Only this test can see that claim break: if
+        semgrep changes either shape, the keys stop matching, every finding is dropped and the
+        deliverable goes empty. run-scans.sh always passes an absolute target; the relative case is
+        parametrized because a path shape is exactly where the two formats would diverge first.
+        """
+        src = tmp_path / "src"
+        src.mkdir()
+        (src / "app.py").write_text(
+            "import hashlib\ndef f(x):\n    return hashlib.md5(x).hexdigest()\n"
+        )
+        rule = tmp_path / "md5.yaml"
+        rule.write_text(MD5_RULE)
+        json_out = tmp_path / "out.json"
+        sarif_out = tmp_path / "out.sarif"
+    
+        proc = subprocess.run(
+            [
+>               semgrep_bin(),
+                ^^^^^^^^^^^^^
+                "--metrics=off",
+                "--config",
+                str(rule),
+                "--json",
+                "-o",
+                str(json_out),
+                f"--sarif-output={sarif_out}",
+                str(src) if absolute else "src",
+            ],
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+
+.agents\skills\semgrep\scripts\test_merge_sarif.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def semgrep_bin() -> str:
+        """Fail rather than skip, the same reason run_workflow_tests.sh fails without node.
+    
+        A skip here reads as a clean run while the only check that could catch cross-format drift
+        silently did not execute. semgrep is this plugin's own dependency and CI installs it.
+        """
+        found = shutil.which("semgrep")
+        if not found:
+>           raise AssertionError(
+                "semgrep is not installed, so the JSON/SARIF contract went unverified. "
+                "Install it (uv tool install semgrep) — this suite must not pass without it."
+            )
+E           AssertionError: semgrep is not installed, so the JSON/SARIF contract went unverified. Install it (uv tool install semgrep) — this suite must not pass without it.
+
+.agents\skills\semgrep\scripts\test_merge_sarif.py:124: AssertionError
+=========================== short test summary info ===========================
+FAILED .agents/skills/semgrep/scripts/test_merge_sarif.py::test_key_contract_against_real_semgrep[True]
+FAILED .agents/skills/semgrep/scripts/test_merge_sarif.py::test_key_contract_against_real_semgrep[False]
+======================== 2 failed, 30 passed in 13.33s ========================

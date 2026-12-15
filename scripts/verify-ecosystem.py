@@ -48,15 +48,29 @@ def verify_sync_and_configs() -> None:
         [ROOT / ".codex" / "config.toml"]
         + list((ROOT / ".codex" / "agents").glob("*.toml"))
         + list((ROOT / ".gemini" / "commands").glob("*.toml"))
+        + list((ROOT / ".gemini" / "policies").glob("*.toml"))
     )
     for tp in toml_paths:
         tomllib.loads(tp.read_text(encoding="utf-8"))
 
+    policy_path = ROOT / ".gemini" / "policies" / "subagent-restrictions.toml"
+    assert policy_path.exists(), "Missing Gemini Policy Engine rules: subagent-restrictions.toml"
+    policy_data = tomllib.loads(policy_path.read_text(encoding="utf-8"))
+    deny_pairs = {(r["subagent"], r["toolName"]) for r in policy_data.get("rule", []) if r.get("decision") == "deny"}
+    for ro_agent in ("eng-architect", "eng-judge", "eng-scanner", "06-executive-intelligence"):
+        assert (ro_agent, "write_file") in deny_pairs, f"Missing write_file deny policy for {ro_agent}"
+        assert (ro_agent, "replace") in deny_pairs, f"Missing replace deny policy for {ro_agent}"
+        ro_text = (ROOT / ".gemini" / "agents" / f"{ro_agent}.md").read_text(encoding="utf-8")
+        assert "kind: local" in ro_text, f"Missing kind: local in {ro_agent}.md"
+        assert "write_file" not in ro_text and "replace" not in ro_text, f"Read-only Gemini agent {ro_agent}.md exposes write tools"
+
     assert len(list((ROOT / ".claude" / "agents").glob("*.md"))) == 17
+    assert len(list((ROOT / ".gemini" / "agents").glob("*.md"))) == 17
     assert len(list((ROOT / ".claude" / "commands").glob("*.md"))) == 15
+    assert len(list((ROOT / ".gemini" / "commands").glob("*.toml"))) == 15
     assert len(list((ROOT / "chat-packs" / "chatgpt").glob("*.md"))) == 6
     assert len(list((ROOT / "chat-packs" / "gemini-gems").glob("*.md"))) == 6
-    print(f"[PASS] Sync, {lock['skill_count']} skills, 17 agents x3, 15 commands x2, Chat Packs, and JSON/TOML configs valid.")
+    print(f"[PASS] Sync, {lock['skill_count']} skills, 17 agents x3, 15 commands x2, Gemini policies, Chat Packs, and JSON/TOML configs valid.")
 
 
 def verify_claude_plugin() -> None:
@@ -84,8 +98,16 @@ def verify_pilot_client_starter() -> None:
         assert (qiq_proj / ".claude" / "rules" / "design-qiq-tech.md").exists()
         assert not (qiq_proj / ".claude" / "rules" / "design-ww-editorial.md").exists()
         assert (qiq_proj / ".gitignore").read_text(encoding="utf-8").count("# --- QIQ-WW Ecosystem Hygiene ---") == 1
+        assert len(list((qiq_proj / ".claude" / "agents").glob("*.md"))) == 5
+        assert len(list((qiq_proj / ".claude" / "commands").glob("*.md"))) == 3
+        assert len(list((qiq_proj / ".codex" / "agents").glob("*.toml"))) == 5
+        assert len(list((qiq_proj / ".gemini" / "agents").glob("*.md"))) == 5
+        assert len(list((qiq_proj / ".gemini" / "commands").glob("*.toml"))) == 3
+        assert not (qiq_proj / ".claude" / "agents" / "01-inbound-qualification.md").exists()
+        assert (qiq_proj / ".gemini" / "policies" / "subagent-restrictions.toml").exists()
         qiq_mcp = json.loads((qiq_proj / ".mcp.json").read_text(encoding="utf-8"))
         assert set(qiq_mcp["mcpServers"].keys()) == {"context7", "playwright", "sculta", "supabase"}
+        assert qiq_mcp["mcpServers"]["sculta"]["args"] == ["-y", "-p", "sculta-3d", "sculta-mcp"]
 
         # Pilot A2: W&W website without Sculta
         ww_proj = tmp_dir / "ww-site"

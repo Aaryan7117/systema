@@ -1,0 +1,21 @@
+﻿CMD: -Target C:\Users\HP\AppData\Local\Temp\qiq-eval2-4e9934b7\proj-qiq -Company qiq -WithSupabase -> RC: 0
+OUT: PROJECT INITIALIZED: C:\Users\HP\AppData\Local\Temp\qiq-eval2-4e9934b7\proj-qiq (company=qiq, skills=copied, mcps=4)
+CMD: -Target C:\Users\HP\AppData\Local\Temp\qiq-eval2-4e9934b7\proj-qiq -Company qiq -WithSupabase -> RC: 0
+OUT: PROJECT INITIALIZED: C:\Users\HP\AppData\Local\Temp\qiq-eval2-4e9934b7\proj-qiq (company=qiq, skills=copied, mcps=4)
+CMD: -Target C:\Users\HP\AppData\Local\Temp\qiq-eval2-4e9934b7\proj-ww -Company ww -NoSculta -> RC: 0
+OUT: PROJECT INITIALIZED: C:\Users\HP\AppData\Local\Temp\qiq-eval2-4e9934b7\proj-ww (company=ww, skills=copied, mcps=2)
+CMD: -Target C:\Users\HP\AppData\Local\Temp\qiq-eval2-4e9934b7\proj-joint -Company joint -LinkSkills -> RC: 0
+OUT: PROJECT INITIALIZED: C:\Users\HP\AppData\Local\Temp\qiq-eval2-4e9934b7\proj-joint (company=joint, skills=copied, mcps=3)
+QIQ rules: ['core-company.md', 'design-qiq-tech.md', 'dev-workflow.md']
+WW rules: ['core-company.md', 'design-ww-editorial.md', 'dev-workflow.md']
+JOINT rules: ['core-company.md', 'design-qiq-tech.md', 'design-ww-editorial.md', 'dev-workflow.md']
+qiq: mcps=['context7', 'playwright', 'sculta', 'supabase'], skills_count=62, claude_agents=17 (gtm_agents=12), gitignore_blocks=1
+qiq CLAUDE.md header3: > Bootstrapped from `e:\ecosystem` (`company=qiq`).
+ww: mcps=['context7', 'playwright'], skills_count=62, claude_agents=17 (gtm_agents=12), gitignore_blocks=1
+ww CLAUDE.md header3: > Bootstrapped from `e:\ecosystem` (`company=ww`).
+joint: mcps=['context7', 'playwright', 'sculta'], skills_count=62, claude_agents=17 (gtm_agents=12), gitignore_blocks=1
+joint CLAUDE.md header3: > Bootstrapped from `e:\ecosystem` (`company=joint`).
+mklink /J direct test RC: 1 OUT:  ERR: Access is denied.
+JOINT is_junction: False
+ALL_INIT_PROJECT_CHECKS_PASSED
+TEMP_CLEANED: True

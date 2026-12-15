@@ -1,0 +1,9 @@
+{
+  "approval_id": "apr-synth-20261215-12",
+  "agent_id": "12-approved-social-publishing",
+  "approver": "founder@whyandwhatever.invalid",
+  "approved_at": "2026-12-15T09:00:00Z",
+  "payload_sha256": "6b35c47276f70524c5dd0b09b64d149cf76438d6e356f294d450d7412f2129d3",
+  "audience_or_target": "linkedin-company",
+  "status": "approved"
+}

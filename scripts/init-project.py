@@ -9,7 +9,16 @@ import shutil
 import sys
 from pathlib import Path
 
-from ecosystem_common import ECOSYSTEM_ROOT, copy_dir_clean, ensure_gitignore, link_or_copy_skills
+from ecosystem_common import (
+    ECOSYSTEM_ROOT,
+    _remove_path,
+    copy_dir_clean,
+    copy_selected_files,
+    ensure_gitignore,
+    link_or_copy_skills,
+)
+
+ENG_COMMANDS = {"judge", "mockup", "retro"}
 
 
 def render_project_context(company: str, harness: str) -> str:
@@ -31,7 +40,7 @@ def render_project_context(company: str, harness: str) -> str:
 
     return f"""# Project AI Instructions ({harness})
 
-> Bootstrapped from `e:\\ecosystem` (`company={company}`).
+> Bootstrapped from `{ECOSYSTEM_ROOT.name}` toolkit (`company={company}`).
 
 ## 1. Core Operating Rules
 {brand_line}
@@ -59,6 +68,7 @@ def init_project(
     with_supabase: bool = False,
     link_skills: bool = False,
     with_sculta: bool = True,
+    with_gtm: bool = False,
 ) -> dict[str, str]:
     target = target.resolve()
     target.mkdir(parents=True, exist_ok=True)
@@ -84,8 +94,20 @@ def init_project(
     for rname in sorted(rules_keep):
         shutil.copy2(ECOSYSTEM_ROOT / "canonical" / "rules" / rname, claude_rules_dir / rname)
 
-    copy_dir_clean(ECOSYSTEM_ROOT / ".claude" / "agents", target / ".claude" / "agents")
-    copy_dir_clean(ECOSYSTEM_ROOT / ".claude" / "commands", target / ".claude" / "commands")
+    if with_gtm:
+        copy_dir_clean(ECOSYSTEM_ROOT / ".claude" / "agents", target / ".claude" / "agents")
+        copy_dir_clean(ECOSYSTEM_ROOT / ".claude" / "commands", target / ".claude" / "commands")
+    else:
+        copy_selected_files(
+            ECOSYSTEM_ROOT / ".claude" / "agents",
+            target / ".claude" / "agents",
+            lambda p: p.name.startswith("eng-") and p.suffix == ".md",
+        )
+        copy_selected_files(
+            ECOSYSTEM_ROOT / ".claude" / "commands",
+            target / ".claude" / "commands",
+            lambda p: p.stem in ENG_COMMANDS and p.suffix == ".md",
+        )
 
     cfg = json.loads((ECOSYSTEM_ROOT / "canonical" / "ecosystem.config.json").read_text(encoding="utf-8"))
     (target / ".claude" / "settings.json").write_text(
@@ -94,8 +116,33 @@ def init_project(
         newline="\n",
     )
 
-    copy_dir_clean(ECOSYSTEM_ROOT / ".codex", target / ".codex")
-    copy_dir_clean(ECOSYSTEM_ROOT / ".gemini", target / ".gemini")
+    if with_gtm:
+        copy_dir_clean(ECOSYSTEM_ROOT / ".codex", target / ".codex")
+        copy_dir_clean(ECOSYSTEM_ROOT / ".gemini", target / ".gemini")
+    else:
+        _remove_path(target / ".codex")
+        (target / ".codex").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ECOSYSTEM_ROOT / ".codex" / "config.toml", target / ".codex" / "config.toml")
+        copy_selected_files(
+            ECOSYSTEM_ROOT / ".codex" / "agents",
+            target / ".codex" / "agents",
+            lambda p: p.name.startswith("eng-") and p.suffix == ".toml",
+        )
+
+        _remove_path(target / ".gemini")
+        (target / ".gemini").mkdir(parents=True, exist_ok=True)
+        if (ECOSYSTEM_ROOT / ".gemini" / "policies").exists():
+            copy_dir_clean(ECOSYSTEM_ROOT / ".gemini" / "policies", target / ".gemini" / "policies")
+        copy_selected_files(
+            ECOSYSTEM_ROOT / ".gemini" / "agents",
+            target / ".gemini" / "agents",
+            lambda p: p.name.startswith("eng-") and p.suffix == ".md",
+        )
+        copy_selected_files(
+            ECOSYSTEM_ROOT / ".gemini" / "commands",
+            target / ".gemini" / "commands",
+            lambda p: p.stem in ENG_COMMANDS and p.suffix == ".toml",
+        )
 
     mcps_cfg = json.loads((ECOSYSTEM_ROOT / "mcps" / "mcp-profiles.json").read_text(encoding="utf-8"))
     mcp_servers = {
@@ -143,6 +190,7 @@ def main() -> int:
     parser.add_argument("--with-supabase", action="store_true", help="Include Supabase MCP in .mcp.json")
     parser.add_argument("--no-sculta", action="store_true", help="Omit Sculta 3D MCP from .mcp.json")
     parser.add_argument("--link-skills", action="store_true", help="Use directory junction/symlink instead of copying .agents/skills")
+    parser.add_argument("--with-gtm", action="store_true", help="Also include the 12 GTM/Ops agents and commands (default: engineering only)")
     args = parser.parse_args()
 
     result = init_project(
@@ -151,6 +199,7 @@ def main() -> int:
         with_supabase=args.with_supabase,
         link_skills=args.link_skills,
         with_sculta=not args.no_sculta,
+        with_gtm=args.with_gtm,
     )
     print(
         f"PROJECT INITIALIZED: {result['target']} "

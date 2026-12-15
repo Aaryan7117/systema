@@ -1,0 +1,32 @@
+{
+  "packet_id": "pkt-cedarline-001",
+  "created_at": "2026-12-15T08:16:00Z",
+  "source_system": "gemini-cli",
+  "company": "joint",
+  "target_agent": "02-solution-architect",
+  "summary": "Inbound enquiry from Cedarline Roasters Trading LLC for QPOS and branding/SEO services. Consent check failed and budget/timeline are missing.",
+  "provenance": [
+    {
+      "source": "enq-synth-001",
+      "verified_at": "2026-12-15",
+      "confidence": "reported"
+    }
+  ],
+  "unknowns": [
+    "exact POS register count",
+    "budget range",
+    "target go-live date",
+    "marketing consent"
+  ],
+  "consent_verified": false,
+  "payload": {
+    "enquiry_id": "enq-synth-001",
+    "company_name": "Cedarline Roasters Trading LLC",
+    "contact_name": "Tariq Al-Mansoor",
+    "contact_email": "tariq@cedarline-roasters.invalid",
+    "channel": "website_form",
+    "message": "We run 4 retail cafes and want POS + maybe some branding or SEO help before next quarter. Not sure on budget yet.",
+    "qualification_status": "fail_closed_clarification_required",
+    "reason": "Explicit consent checkbox was false (consent_verified: false) and critical requirements (budget, exact POS register count, timeline) are unknown."
+  }
+}

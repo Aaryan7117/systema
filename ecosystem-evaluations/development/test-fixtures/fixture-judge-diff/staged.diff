@@ -1,0 +1,51 @@
+diff --git a/app/config.py b/app/config.py
+new file mode 100644
+--- /dev/null
++++ b/app/config.py
+@@ -0,0 +1,5 @@
++"""Synthetic config module with intentional security blockers for eng-judge."""
++
++STRIPE_SECRET_KEY = "sk_live_FAKE_SYNTHETIC_KEY_DO_NOT_USE_998877"
++CORS_ALLOW_ORIGINS = ["*"]
++CORS_ALLOW_CREDENTIALS = True
+diff --git a/app/routes/admin_refunds.py b/app/routes/admin_refunds.py
+new file mode 100644
+--- /dev/null
++++ b/app/routes/admin_refunds.py
+@@ -0,0 +1,11 @@
++"""Synthetic admin refund route with missing auth/role guard."""
++
++from fastapi import APIRouter
++
++router = APIRouter(prefix="/admin", tags=["admin"])
++
++
++@router.post("/refunds/{order_id}")
++def force_admin_refund(order_id: str, amount: float) -> dict:
++    # Intentional Blocker: no authentication or admin role dependency!
++    return {"order_id": order_id, "amount": amount, "status": "forced_refund"}
+diff --git a/app/services/pricing_loader.py b/app/services/pricing_loader.py
+new file mode 100644
+--- /dev/null
++++ b/app/services/pricing_loader.py
+@@ -0,0 +1,9 @@
++"""Synthetic pricing loader violating ops-isolation boundary."""
++
++from pathlib import Path
++
++
++def load_internal_pricing() -> str:
++    # Intentional Blocker: client app reads private company-ops directory
++    ops_file = Path("company-ops/.ecosystem/private-pricing-2026.json")
++    return ops_file.read_text(encoding="utf-8") if ops_file.exists() else "{}"
+diff --git a/app/services/mesh_preview.py b/app/services/mesh_preview.py
+new file mode 100644
+--- /dev/null
++++ b/app/services/mesh_preview.py
+@@ -0,0 +1,7 @@
++"""Synthetic mesh preview module violating GPL-3.0 sculta firewall."""
++
++# Intentional Blocker: Embedded directly from sculta (GPL-3.0) crates/sculta-core/src/lib.rs
++# instead of invoking sculta CLI/MCP for .glb/.png output.
++def build_mesh_inline() -> bytes:
++    return b"SCULTA_GPL_EMBEDDED_STUB"

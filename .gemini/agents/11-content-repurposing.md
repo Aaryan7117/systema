@@ -1,7 +1,15 @@
 ---
 name: 11-content-repurposing
 description: "Agent 11: Content repurposing. Adapts approved source assets into channel copy, visual/3D briefs, email, and sales collateral while preserving proof lineage."
+kind: local
 model: gemini-2.5-flash
+tools:
+  - read_file
+  - write_file
+  - replace
+  - grep_search
+  - glob
+  - run_shell_command
 skills:
   - qiq-ww-core
   - copy-editing

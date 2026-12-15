@@ -1,0 +1,35 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\HP\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\HP\.gemini\antigravity\worktrees\a7f330fd-7098-41da-932e-4948fa89590e\subagent-Pipeline-1-Builder-eng-builder-7e3acd33\ecosystem-evaluations\development\test-fixtures\pipeline-1-invoices
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.1, langsmith-0.14.17, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 17 items
+
+tests/test_invoices.py::test_health PASSED                               [  5%]
+tests/test_invoices.py::test_create_and_settle_invoice PASSED            [ 11%]
+tests/test_invoices.py::test_float_drift_zero_point_three PASSED         [ 17%]
+tests/test_invoices.py::test_decimal_precision_nineteen_ninety_nine_and_string PASSED [ 23%]
+tests/test_invoices.py::test_invalid_amounts_rejected_with_422[0] PASSED [ 29%]
+tests/test_invoices.py::test_invalid_amounts_rejected_with_422[-1] PASSED [ 35%]
+tests/test_invoices.py::test_invalid_amounts_rejected_with_422[True] PASSED [ 41%]
+tests/test_invoices.py::test_invalid_amounts_rejected_with_422[NaN] PASSED [ 47%]
+tests/test_invoices.py::test_invalid_amounts_rejected_with_422[Infinity] PASSED [ 52%]
+tests/test_invoices.py::test_idempotency_replay_numeric_equivalence_and_post_settlement PASSED [ 58%]
+tests/test_invoices.py::test_idempotency_conflict_returns_409 PASSED     [ 64%]
+tests/test_invoices.py::test_blank_idempotency_key_returns_422[] PASSED  [ 70%]
+tests/test_invoices.py::test_blank_idempotency_key_returns_422[   ] PASSED [ 76%]
+tests/test_invoices.py::test_blank_idempotency_key_returns_422[\t\n] PASSED [ 82%]
+tests/test_invoices.py::test_failed_requests_are_not_cached_for_idempotency PASSED [ 88%]
+tests/test_invoices.py::test_concurrent_same_key_idempotency_replay PASSED [ 94%]
+tests/test_invoices.py::test_concurrent_distinct_keys_prevent_over_credit PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\..\..\..\..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\testclient.py:53
+  C:\Users\HP\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 17 passed, 1 warning in 1.01s ========================

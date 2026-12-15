@@ -1,7 +1,15 @@
 ---
 name: eng-builder
 description: "Full-stack & automation engineer. Use for implementing scoped features, APIs, database schemas/RLS, n8n workflows, and TDD bugfixes from an approved plan."
+kind: local
 model: gemini-2.5-flash
+tools:
+  - read_file
+  - write_file
+  - replace
+  - grep_search
+  - glob
+  - run_shell_command
 skills:
   - qiq-ww-core
   - executing-plans

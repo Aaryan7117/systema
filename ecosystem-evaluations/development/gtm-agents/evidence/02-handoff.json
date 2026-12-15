@@ -1,0 +1,42 @@
+{
+  "packet_id": "pkt-meridian-01",
+  "created_at": "2026-12-15T05:09:12Z",
+  "source_system": "gemini-gem",
+  "company": "qiq-ai",
+  "target_agent": "03-crm-synchronization",
+  "summary": "Verified intent signal sig-01 for Meridian B2B Logistics (UAE): Hiring 2 Operations Automation Engineers for ERP-to-warehouse sync.",
+  "provenance": [
+    {
+      "source": "https://careers.meridian-logistics.invalid/jobs/ops-auto",
+      "verified_at": "2026-12-14",
+      "confidence": "verified"
+    }
+  ],
+  "unknowns": [
+    "Current enterprise ERP and warehouse management system vendor",
+    "Decision maker contact details"
+  ],
+  "payload": {
+    "target_company": "Meridian B2B Logistics",
+    "market": "UAE",
+    "signals": [
+      {
+        "id": "sig-01",
+        "claim": "Hiring 2 Operations Automation Engineers for ERP-to-warehouse sync",
+        "source": "https://careers.meridian-logistics.invalid/jobs/ops-auto",
+        "verified_at": "2026-12-14",
+        "confidence": "verified"
+      }
+    ],
+    "blocked_signals": [
+      {
+        "id": "sig-02",
+        "claim": "Rumor on social chat that they plan to replace their CRM next week",
+        "source": "",
+        "verified_at": "",
+        "confidence": "unverified",
+        "gate_status": "blocked"
+      }
+    ]
+  }
+}

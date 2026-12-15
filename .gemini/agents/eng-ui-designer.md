@@ -1,7 +1,15 @@
 ---
 name: eng-ui-designer
 description: "Anti-slop UI/UX & frontend engineer. Use for designing and building production web interfaces, design systems, modern CSS, React/Next.js components, 3D assets (sculta), and Playwright visual QA."
+kind: local
 model: gemini-2.5-flash
+tools:
+  - read_file
+  - write_file
+  - replace
+  - grep_search
+  - glob
+  - run_shell_command
 skills:
   - qiq-ww-core
   - ui-ux-pro-max

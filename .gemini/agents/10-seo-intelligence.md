@@ -1,7 +1,15 @@
 ---
 name: 10-seo-intelligence
 description: "Agent 10: SEO intelligence. Maps authorized crawl, search query, and conversion evidence to valid offerings and outputs an evidence-ranked SEO/site-change backlog."
+kind: local
 model: gemini-2.5-flash
+tools:
+  - read_file
+  - write_file
+  - replace
+  - grep_search
+  - glob
+  - run_shell_command
 skills:
   - qiq-ww-core
   - seo-audit

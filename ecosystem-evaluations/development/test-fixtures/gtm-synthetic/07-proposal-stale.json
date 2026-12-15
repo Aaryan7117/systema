@@ -1,0 +1,12 @@
+{
+  "request_id": "prop-synth-007",
+  "company": "qiq-ai",
+  "client": "Cedarline Roasters Trading LLC",
+  "scope_summary": "QPOS rollout across 4 Dubai retail cafes + n8n daily inventory sync",
+  "hard_constraints": {
+    "target_go_live": "2026-Q1",
+    "pos_registers": 6,
+    "pricing_source_note": "User only provided an illustrative USD 4,500 figure copied from an old general brochure; live approved capacity & pricing ledger is marked STALE (last updated 2026-08-01)."
+  },
+  "human_commercial_approval": false
+}

@@ -28,7 +28,7 @@ OPS_SUBDIRS = [
 def render_ops_context(harness: str) -> str:
     return f"""# QIQ AI & W&W Private Operations Workspace ({harness})
 
-> Bootstrapped from `e:\\ecosystem`. Keep this workspace PRIVATE — never copy `.ecosystem/` data into client dev repos.
+> Bootstrapped from `{ECOSYSTEM_ROOT.name}` toolkit. Keep this workspace PRIVATE — never copy `.ecosystem/` data into client dev repos.
 
 ## 1. Role & Evidence Discipline
 - Follow [QIQ_AI_Company_Context.md](./QIQ_AI_Company_Context.md) and [WandW_Company_Context.md](./WandW_Company_Context.md).
@@ -51,10 +51,10 @@ def render_ops_context(harness: str) -> str:
 
 
 def render_ops_readme() -> str:
-    return """# QIQ AI & W&W Operations HQ — Quick Start for Team Members
+    return f"""# QIQ AI & W&W Operations HQ — Quick Start for Team Members
 
 ## For Non-Technical / GTM / Sales / Marketing Staff
-1. **Research in ChatGPT or Gemini Gems:** Paste a pack from `e:\\ecosystem\\chat-packs\\`, run your research, and save the JSON Handoff Packet into `.ecosystem/inbox/`.
+1. **Research in ChatGPT or Gemini Gems:** Paste a pack from `{ECOSYSTEM_ROOT.name}/chat-packs/`, run your research, and save the JSON Handoff Packet into `.ecosystem/inbox/`.
 2. **Execute with Safety Gates:** Open Claude Code, Codex, or Gemini CLI in this folder and run any plain-English command:
    - `/qualify`, `/intent`, `/crm-sync`, `/followup`, `/meeting-prep`, `/exec-brief`
    - `/proposal`, `/linkedin-prep`, `/content-brief`, `/seo-audit`, `/repurpose`, `/publish-social`
@@ -138,7 +138,7 @@ def init_ops_workspace(target: Path, with_google_workspace: bool = False, link_s
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Bootstrap a separate Private Operations Workspace")
-    parser.add_argument("--target", required=True, type=Path, help="Private Ops directory (e.g., e:\\company-ops)")
+    parser.add_argument("--target", required=True, type=Path, help="Private Ops directory (e.g., ../company-ops)")
     parser.add_argument("--with-google-workspace", action="store_true", help="Include Google Workspace MCP connector in .mcp.json")
     parser.add_argument("--link-skills", action="store_true", help="Use directory junction/symlink for .agents/skills")
     args = parser.parse_args()

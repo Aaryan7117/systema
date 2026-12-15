@@ -1,7 +1,15 @@
 ---
 name: 07-proposal-generation
 description: "Agent 07: Proposal generation. Retrieves eligible offerings/capacity, computes approved pricing options, and builds a versioned commercial proposal packet."
+kind: local
 model: gemini-2.5-pro
+tools:
+  - read_file
+  - write_file
+  - replace
+  - grep_search
+  - glob
+  - run_shell_command
 skills:
   - qiq-ww-core
   - sales-enablement

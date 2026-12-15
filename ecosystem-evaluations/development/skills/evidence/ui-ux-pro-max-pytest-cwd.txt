@@ -1,0 +1,30 @@
+﻿
+=================================== ERRORS ====================================
+_______________ ERROR collecting tests/test_catalog_refresh.py ________________
+tests\test_catalog_refresh.py:13: in <module>
+    REPO = next(
+E   StopIteration
+_________ ERROR collecting tests/test_catalog_summary_line_endings.py _________
+tests\test_catalog_summary_line_endings.py:17: in <module>
+    REPO = next(
+E   StopIteration
+_____________ ERROR collecting tests/test_design_system_tokens.py _____________
+tests\test_design_system_tokens.py:49: in <module>
+    REPO = next(
+E   StopIteration
+_____________ ERROR collecting tests/test_relevance_evaluator.py ______________
+tests\test_relevance_evaluator.py:9: in <module>
+    ROOT = next(parent for parent in Path(__file__).resolve().parents
+E   StopIteration
+______________ ERROR collecting tests/test_skill_script_paths.py ______________
+tests\test_skill_script_paths.py:25: in <module>
+    REPO = next(
+E   StopIteration
+=========================== short test summary info ===========================
+ERROR tests/test_catalog_refresh.py - StopIteration
+ERROR tests/test_catalog_summary_line_endings.py - StopIteration
+ERROR tests/test_design_system_tokens.py - StopIteration
+ERROR tests/test_relevance_evaluator.py - StopIteration
+ERROR tests/test_skill_script_paths.py - StopIteration
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!
+5 errors in 2.85s

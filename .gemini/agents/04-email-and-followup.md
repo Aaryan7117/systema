@@ -1,7 +1,15 @@
 ---
 name: 04-email-and-followup
 description: "Agent 04: Email and follow-up. Drafts contextual outreach/follow-up emails, enforces sending/suppression policy, and tracks approval receipts."
+kind: local
 model: gemini-2.5-flash
+tools:
+  - read_file
+  - write_file
+  - replace
+  - grep_search
+  - glob
+  - run_shell_command
 skills:
   - qiq-ww-core
   - copywriting

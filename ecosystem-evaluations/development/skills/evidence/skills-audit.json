@@ -1,0 +1,995 @@
+{
+  "total_dirs": 62,
+  "lock_count": 62,
+  "gem_ext_count": 62,
+  "name_mismatches": [
+    "composition-patterns->vercel-composition-patterns",
+    "react-best-practices->vercel-react-best-practices"
+  ],
+  "missing_desc": [],
+  "missing_refs": {
+    "company-retro": [
+      "scripts/sync-ecosystem.py"
+    ],
+    "cro": [
+      "references/inbound-routing.md"
+    ],
+    "executing-plans": [
+      "scripts/review-package",
+      "scripts/sdd-workspace"
+    ],
+    "n8n-ai-nodes-official": [
+      "references/AGENT_TOOL_BINARY.md",
+      "references/COMMS_NODES.md"
+    ],
+    "n8n-workflow-lifecycle-official": [
+      "references/NAMING_AND_DISCOVERY.md"
+    ],
+    "pdf": [
+      "scripts/superscripts."
+    ],
+    "qiq-ww-core": [
+      "scripts/gate-check.py"
+    ],
+    "sculta": [
+      "examples/goal-planner/README.md"
+    ],
+    "using-n8n-skills-official": [
+      "references/MCP_ACCESS_PER_WORKFLOW.md",
+      "references/MERGE_NODE.md",
+      "references/NODE_GROUPS.md",
+      "references/REVIEW_CHECKLIST.md",
+      "references/SUBWORKFLOW_PATTERNS.md",
+      "references/TESTING.md",
+      "references/TOOLS.md"
+    ]
+  },
+  "hardcoded_paths": {
+    "api-design": [
+      "/users/123",
+      "/users/abc"
+    ]
+  },
+  "orphan_skills": [
+    "brand-guidelines",
+    "claude-api",
+    "company-mockup",
+    "company-retro",
+    "finishing-a-development-branch",
+    "mcp-builder",
+    "n8n-ai-nodes-official",
+    "n8n-credentials-and-security-official",
+    "n8n-error-handling-official",
+    "n8n-expressions-official",
+    "n8n-node-configuration-official",
+    "n8n-workflow-lifecycle-official",
+    "pptx",
+    "property-based-testing",
+    "receiving-code-review",
+    "requesting-code-review",
+    "skill-creator",
+    "spec-to-code-compliance",
+    "subagent-driven-development",
+    "supabase",
+    "theme-factory",
+    "using-git-worktrees",
+    "using-n8n-skills-official",
+    "using-superpowers"
+  ],
+  "skills": [
+    {
+      "dir": "ai-seo",
+      "fm_name": "ai-seo",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 18,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [
+        "scripts\\check-ai-crawlers.mjs"
+      ],
+      "used_by_agents": [
+        "10-seo-intelligence"
+      ]
+    },
+    {
+      "dir": "analytics",
+      "fm_name": "analytics",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 3,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "02-business-intent-monitoring",
+        "06-executive-intelligence"
+      ]
+    },
+    {
+      "dir": "api-design",
+      "fm_name": "api-design",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [
+        "/users/123",
+        "/users/abc"
+      ],
+      "scripts": [],
+      "used_by_agents": [
+        "03-crm-synchronization",
+        "eng-builder"
+      ]
+    },
+    {
+      "dir": "backend-patterns",
+      "fm_name": "backend-patterns",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "eng-builder"
+      ]
+    },
+    {
+      "dir": "brainstorming",
+      "fm_name": "brainstorming",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [
+        "scripts\\frame-template.html",
+        "scripts\\helper.js",
+        "scripts\\server.cjs",
+        "scripts\\start-server.sh",
+        "scripts\\stop-server.sh"
+      ],
+      "used_by_agents": [
+        "eng-architect"
+      ]
+    },
+    {
+      "dir": "brand-guidelines",
+      "fm_name": "brand-guidelines",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "claude-api",
+      "fm_name": "claude-api",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "cold-email",
+      "fm_name": "cold-email",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 13,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "04-email-and-followup"
+      ]
+    },
+    {
+      "dir": "company-judge",
+      "fm_name": "company-judge",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "eng-judge"
+      ]
+    },
+    {
+      "dir": "company-mockup",
+      "fm_name": "company-mockup",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "company-retro",
+      "fm_name": "company-retro",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 1,
+      "missing_refs": [
+        "scripts/sync-ecosystem.py"
+      ],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "composition-patterns",
+      "fm_name": "vercel-composition-patterns",
+      "name_matches_dir": false,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "eng-ui-designer"
+      ]
+    },
+    {
+      "dir": "content-strategy",
+      "fm_name": "content-strategy",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 2,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "09-content-research-strategy"
+      ]
+    },
+    {
+      "dir": "context7",
+      "fm_name": "context7",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "eng-architect",
+        "eng-builder"
+      ]
+    },
+    {
+      "dir": "copy-editing",
+      "fm_name": "copy-editing",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 3,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "04-email-and-followup",
+        "08-linkedin-preparation",
+        "09-content-research-strategy",
+        "11-content-repurposing"
+      ]
+    },
+    {
+      "dir": "copywriting",
+      "fm_name": "copywriting",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 3,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "04-email-and-followup",
+        "08-linkedin-preparation",
+        "09-content-research-strategy"
+      ]
+    },
+    {
+      "dir": "cro",
+      "fm_name": "cro",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 4,
+      "missing_refs": [
+        "references/inbound-routing.md"
+      ],
+      "hardcoded_paths": [],
+      "scripts": [
+        "scripts\\screen-counts.mjs"
+      ],
+      "used_by_agents": [
+        "10-seo-intelligence"
+      ]
+    },
+    {
+      "dir": "differential-review",
+      "fm_name": "differential-review",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "eng-judge"
+      ]
+    },
+    {
+      "dir": "docx",
+      "fm_name": "docx",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 5,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [
+        "scripts\\__init__.py",
+        "scripts\\accept_changes.py",
+        "scripts\\comment.py",
+        "scripts\\merge_runs.py",
+        "scripts\\office\\helpers\\__init__.py",
+        "scripts\\office\\helpers\\pptx_chart.py",
+        "scripts\\office\\helpers\\pptx_slide.py",
+        "scripts\\office\\helpers\\pptx_theme.py",
+        "scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chart.xsd",
+        "scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chartDrawing.xsd"
+      ],
+      "used_by_agents": [
+        "05-sales-meeting-preparation",
+        "07-proposal-generation"
+      ]
+    },
+    {
+      "dir": "executing-plans",
+      "fm_name": "executing-plans",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 4,
+      "missing_refs": [
+        "scripts/review-package",
+        "scripts/sdd-workspace"
+      ],
+      "hardcoded_paths": [],
+      "scripts": [
+        "scripts\\task-done",
+        "scripts\\task-start"
+      ],
+      "used_by_agents": [
+        "eng-builder"
+      ]
+    },
+    {
+      "dir": "finishing-a-development-branch",
+      "fm_name": "finishing-a-development-branch",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "frontend-design",
+      "fm_name": "frontend-design",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "eng-ui-designer"
+      ]
+    },
+    {
+      "dir": "mcp-builder",
+      "fm_name": "mcp-builder",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [
+        "scripts\\connections.py",
+        "scripts\\evaluation.py",
+        "scripts\\example_evaluation.xml",
+        "scripts\\requirements.txt"
+      ],
+      "used_by_agents": []
+    },
+    {
+      "dir": "modern-web-guidance",
+      "fm_name": "modern-web-guidance",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "10-seo-intelligence",
+        "eng-ui-designer"
+      ]
+    },
+    {
+      "dir": "n8n-ai-nodes-official",
+      "fm_name": "n8n-ai-nodes-official",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 10,
+      "missing_refs": [
+        "references/AGENT_TOOL_BINARY.md",
+        "references/COMMS_NODES.md"
+      ],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "n8n-credentials-and-security-official",
+      "fm_name": "n8n-credentials-and-security-official",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 4,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "n8n-error-handling-official",
+      "fm_name": "n8n-error-handling-official",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 6,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "n8n-expressions-official",
+      "fm_name": "n8n-expressions-official",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "n8n-node-configuration-official",
+      "fm_name": "n8n-node-configuration-official",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 8,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "n8n-workflow-lifecycle-official",
+      "fm_name": "n8n-workflow-lifecycle-official",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 9,
+      "missing_refs": [
+        "references/NAMING_AND_DISCOVERY.md"
+      ],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "pdf",
+      "fm_name": "pdf",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 1,
+      "missing_refs": [
+        "scripts/superscripts."
+      ],
+      "hardcoded_paths": [],
+      "scripts": [
+        "scripts\\check_bounding_boxes.py",
+        "scripts\\check_fillable_fields.py",
+        "scripts\\convert_pdf_to_images.py",
+        "scripts\\create_validation_image.py",
+        "scripts\\extract_form_field_info.py",
+        "scripts\\extract_form_structure.py",
+        "scripts\\fill_fillable_fields.py",
+        "scripts\\fill_pdf_form_with_annotations.py"
+      ],
+      "used_by_agents": [
+        "07-proposal-generation"
+      ]
+    },
+    {
+      "dir": "pptx",
+      "fm_name": "pptx",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 7,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [
+        "scripts\\__init__.py",
+        "scripts\\add_slide.py",
+        "scripts\\apply_theme.js",
+        "scripts\\clean.py",
+        "scripts\\office\\helpers\\__init__.py",
+        "scripts\\office\\helpers\\pptx_chart.py",
+        "scripts\\office\\helpers\\pptx_slide.py",
+        "scripts\\office\\helpers\\pptx_theme.py",
+        "scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chart.xsd",
+        "scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chartDrawing.xsd"
+      ],
+      "used_by_agents": []
+    },
+    {
+      "dir": "property-based-testing",
+      "fm_name": "property-based-testing",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 5,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "qiq-ww-core",
+      "fm_name": "qiq-ww-core",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 1,
+      "missing_refs": [
+        "scripts/gate-check.py"
+      ],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "01-inbound-qualification",
+        "02-business-intent-monitoring",
+        "03-crm-synchronization",
+        "04-email-and-followup",
+        "05-sales-meeting-preparation",
+        "06-executive-intelligence",
+        "07-proposal-generation",
+        "08-linkedin-preparation",
+        "09-content-research-strategy",
+        "10-seo-intelligence",
+        "11-content-repurposing",
+        "12-approved-social-publishing",
+        "eng-architect",
+        "eng-builder",
+        "eng-judge",
+        "eng-scanner",
+        "eng-ui-designer"
+      ]
+    },
+    {
+      "dir": "react-best-practices",
+      "fm_name": "vercel-react-best-practices",
+      "name_matches_dir": false,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "eng-ui-designer"
+      ]
+    },
+    {
+      "dir": "receiving-code-review",
+      "fm_name": "receiving-code-review",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "requesting-code-review",
+      "fm_name": "requesting-code-review",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "revops",
+      "fm_name": "revops",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 6,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "03-crm-synchronization"
+      ]
+    },
+    {
+      "dir": "sales-enablement",
+      "fm_name": "sales-enablement",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 6,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "01-inbound-qualification",
+        "02-business-intent-monitoring",
+        "05-sales-meeting-preparation",
+        "07-proposal-generation",
+        "08-linkedin-preparation"
+      ]
+    },
+    {
+      "dir": "schema",
+      "fm_name": "schema",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 1,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "10-seo-intelligence"
+      ]
+    },
+    {
+      "dir": "sculta",
+      "fm_name": "sculta",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 1,
+      "missing_refs": [
+        "examples/goal-planner/README.md"
+      ],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "11-content-repurposing",
+        "eng-ui-designer"
+      ]
+    },
+    {
+      "dir": "semgrep",
+      "fm_name": "semgrep",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 5,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [
+        "scripts\\merge_sarif.py",
+        "scripts\\run-scans.sh",
+        "scripts\\test_merge_sarif.py"
+      ],
+      "used_by_agents": [
+        "eng-judge"
+      ]
+    },
+    {
+      "dir": "seo-audit",
+      "fm_name": "seo-audit",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 7,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "10-seo-intelligence"
+      ]
+    },
+    {
+      "dir": "sharp-edges",
+      "fm_name": "sharp-edges",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 16,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "eng-judge"
+      ]
+    },
+    {
+      "dir": "skill-creator",
+      "fm_name": "skill-creator",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 2,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [
+        "scripts\\__init__.py",
+        "scripts\\aggregate_benchmark.py",
+        "scripts\\generate_report.py",
+        "scripts\\improve_description.py",
+        "scripts\\package_skill.py",
+        "scripts\\quick_validate.py",
+        "scripts\\run_eval.py",
+        "scripts\\run_loop.py",
+        "scripts\\utils.py"
+      ],
+      "used_by_agents": []
+    },
+    {
+      "dir": "social",
+      "fm_name": "social",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 10,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "08-linkedin-preparation",
+        "11-content-repurposing",
+        "12-approved-social-publishing"
+      ]
+    },
+    {
+      "dir": "spec-to-code-compliance",
+      "fm_name": "spec-to-code-compliance",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "subagent-driven-development",
+      "fm_name": "subagent-driven-development",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 11,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [
+        "scripts\\review-package",
+        "scripts\\sdd-repo",
+        "scripts\\sdd-workspace",
+        "scripts\\task-brief"
+      ],
+      "used_by_agents": []
+    },
+    {
+      "dir": "supabase",
+      "fm_name": "supabase",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 1,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "supabase-postgres-best-practices",
+      "fm_name": "supabase-postgres-best-practices",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 3,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "eng-builder"
+      ]
+    },
+    {
+      "dir": "systematic-debugging",
+      "fm_name": "systematic-debugging",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "eng-builder"
+      ]
+    },
+    {
+      "dir": "test-driven-development",
+      "fm_name": "test-driven-development",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "eng-builder"
+      ]
+    },
+    {
+      "dir": "theme-factory",
+      "fm_name": "theme-factory",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "ui-ux-pro-max",
+      "fm_name": "ui-ux-pro-max",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 3,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [
+        "scripts\\core.py",
+        "scripts\\design_system.py",
+        "scripts\\preview.py",
+        "scripts\\reasoning_contract.py",
+        "scripts\\search.py",
+        "scripts\\tests\\fixtures\\catalogs\\google-api.json",
+        "scripts\\tests\\fixtures\\catalogs\\google-catalog.json",
+        "scripts\\tests\\fixtures\\catalogs\\google-existing.csv",
+        "scripts\\tests\\fixtures\\catalogs\\google-metadata.json",
+        "scripts\\tests\\fixtures\\catalogs\\google-overrides.json"
+      ],
+      "used_by_agents": [
+        "eng-ui-designer"
+      ]
+    },
+    {
+      "dir": "using-git-worktrees",
+      "fm_name": "using-git-worktrees",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "using-n8n-skills-official",
+      "fm_name": "using-n8n-skills-official",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 7,
+      "missing_refs": [
+        "references/MCP_ACCESS_PER_WORKFLOW.md",
+        "references/MERGE_NODE.md",
+        "references/NODE_GROUPS.md",
+        "references/REVIEW_CHECKLIST.md",
+        "references/SUBWORKFLOW_PATTERNS.md",
+        "references/TESTING.md",
+        "references/TOOLS.md"
+      ],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "using-superpowers",
+      "fm_name": "using-superpowers",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 6,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": []
+    },
+    {
+      "dir": "verification-before-completion",
+      "fm_name": "verification-before-completion",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "eng-builder",
+        "eng-judge"
+      ]
+    },
+    {
+      "dir": "web-design-guidelines",
+      "fm_name": "web-design-guidelines",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 1,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "eng-ui-designer"
+      ]
+    },
+    {
+      "dir": "webapp-testing",
+      "fm_name": "webapp-testing",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 1,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [
+        "scripts\\with_server.py"
+      ],
+      "used_by_agents": [
+        "eng-judge",
+        "eng-ui-designer"
+      ]
+    },
+    {
+      "dir": "writing-plans",
+      "fm_name": "writing-plans",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 0,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [],
+      "used_by_agents": [
+        "eng-architect"
+      ]
+    },
+    {
+      "dir": "xlsx",
+      "fm_name": "xlsx",
+      "name_matches_dir": true,
+      "has_desc": true,
+      "refs_count": 2,
+      "missing_refs": [],
+      "hardcoded_paths": [],
+      "scripts": [
+        "scripts\\office\\helpers\\__init__.py",
+        "scripts\\office\\helpers\\pptx_chart.py",
+        "scripts\\office\\helpers\\pptx_slide.py",
+        "scripts\\office\\helpers\\pptx_theme.py",
+        "scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chart.xsd",
+        "scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chartDrawing.xsd",
+        "scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-diagram.xsd",
+        "scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-lockedCanvas.xsd",
+        "scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-main.xsd",
+        "scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-picture.xsd"
+      ],
+      "used_by_agents": [
+        "06-executive-intelligence"
+      ]
+    }
+  ]
+}

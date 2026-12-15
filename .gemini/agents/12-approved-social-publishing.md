@@ -1,7 +1,15 @@
 ---
 name: 12-approved-social-publishing
 description: "Agent 12: Approved social publishing. Verifies SHA-256 hash-bound approval for exact content and audience before publishing and logging provider receipts."
+kind: local
 model: gemini-2.5-flash-lite
+tools:
+  - read_file
+  - write_file
+  - replace
+  - grep_search
+  - glob
+  - run_shell_command
 skills:
   - qiq-ww-core
   - social

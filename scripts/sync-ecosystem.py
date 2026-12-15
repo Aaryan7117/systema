@@ -13,13 +13,24 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CANONICAL = ROOT / "canonical"
+LOCAL_SKILLS_DIR = CANONICAL / "skills-local"
 SKILLS_DIR = ROOT / ".agents" / "skills"
 MCPS_PATH = ROOT / "mcps" / "mcp-profiles.json"
+
+GEMINI_TOOL_MAP = {
+    "Read": "read_file",
+    "Write": "write_file",
+    "Edit": "replace",
+    "Grep": "grep_search",
+    "Glob": "glob",
+    "Bash": "run_shell_command",
+}
 
 
 def read_text(path: Path) -> str:
@@ -37,6 +48,53 @@ def parse_skill_frontmatter(skill_md: Path) -> tuple[str, str]:
     name = name_m.group(1).strip() if name_m else skill_md.parent.name
     desc = desc_m.group(1).strip() if desc_m else ""
     return name, desc
+
+
+def sync_local_skills(check_only: bool = False) -> list[Path]:
+    """Mirror canonical/skills-local/<name>/ into .agents/skills/<name>/ offline."""
+    drift: list[Path] = []
+    if not LOCAL_SKILLS_DIR.exists():
+        return drift
+    for local_dir in sorted(LOCAL_SKILLS_DIR.iterdir()):
+        if not (local_dir.is_dir() and (local_dir / "SKILL.md").exists()):
+            continue
+        target_dir = SKILLS_DIR / local_dir.name
+        if check_only:
+            if not target_dir.exists():
+                drift.append(target_dir / "SKILL.md")
+                continue
+            src_files = {
+                f.relative_to(local_dir): f
+                for f in sorted(local_dir.rglob("*"))
+                if f.is_file()
+            }
+            dst_files = {
+                f.relative_to(target_dir): f
+                for f in sorted(target_dir.rglob("*"))
+                if f.is_file()
+            }
+            for rel, src_f in src_files.items():
+                dst_f = dst_files.get(rel)
+                if dst_f is None:
+                    drift.append(target_dir / rel)
+                    continue
+                try:
+                    s_txt = src_f.read_text(encoding="utf-8").replace("\r\n", "\n")
+                    d_txt = dst_f.read_text(encoding="utf-8").replace("\r\n", "\n")
+                    if s_txt != d_txt:
+                        drift.append(dst_f)
+                except UnicodeDecodeError:
+                    if src_f.read_bytes() != dst_f.read_bytes():
+                        drift.append(dst_f)
+            for rel, dst_f in dst_files.items():
+                if rel not in src_files:
+                    drift.append(dst_f)
+        else:
+            if target_dir.exists():
+                shutil.rmtree(target_dir)
+            target_dir.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copytree(local_dir, target_dir)
+    return drift
 
 
 def collect_skills() -> list[dict[str, str]]:
@@ -212,17 +270,65 @@ def render_codex_agent(agent: dict, cfg: dict) -> str:
 def render_gemini_agent(agent: dict, cfg: dict) -> str:
     tier = agent["tier"]
     model = cfg["harnesses"]["gemini"]["models"][tier]
+    disallowed = set(agent.get("disallowedTools", []))
+    if agent.get("sandbox") == "read-only":
+        disallowed |= {"Write", "Edit"}
+    mapped_tools: list[str] = []
+    for tool in agent.get("tools", []):
+        if tool in disallowed:
+            continue
+        mapped = GEMINI_TOOL_MAP.get(tool)
+        if mapped and mapped not in mapped_tools:
+            mapped_tools.append(mapped)
+
     lines = [
         "---",
         f"name: {agent['id']}",
         f"description: {json.dumps(agent['description'])}",
+        "kind: local",
         f"model: {model}",
     ]
+    if mapped_tools:
+        lines.append("tools:")
+        for t in mapped_tools:
+            lines.append(f"  - {t}")
     if agent.get("skills"):
         lines.append("skills:")
         for s in agent["skills"]:
             lines.append(f"  - {s}")
     lines.extend(["---", "", agent["instructions"].strip(), ""])
+    return "\n".join(lines)
+
+
+def render_gemini_policies(agents: list[dict]) -> str:
+    lines = [
+        "# Generated from canonical/agents/ via scripts/sync-ecosystem.py",
+        "# Gemini CLI Policy Engine rules enforcing read-only / disallowed tool boundaries.",
+        "",
+    ]
+    for agent in agents:
+        blocked_canonical = list(agent.get("disallowedTools", []))
+        if agent.get("sandbox") == "read-only":
+            for wt in ("Write", "Edit"):
+                if wt not in blocked_canonical:
+                    blocked_canonical.append(wt)
+        blocked_gemini: list[str] = []
+        for tool in blocked_canonical:
+            mapped = GEMINI_TOOL_MAP.get(tool)
+            if mapped and mapped not in blocked_gemini:
+                blocked_gemini.append(mapped)
+        for gtool in blocked_gemini:
+            lines.extend(
+                [
+                    "[[rule]]",
+                    f"subagent = {json.dumps(agent['id'])}",
+                    f"toolName = {json.dumps(gtool)}",
+                    'decision = "deny"',
+                    "priority = 100",
+                    f"deny_message = {json.dumps(agent['id'] + ' is read-only and cannot invoke ' + gtool + '.')}",
+                    "",
+                ]
+            )
     return "\n".join(lines)
 
 
@@ -370,6 +476,7 @@ default_subagent_model = "{codex_cfg['models']['scanner']}"
         },
         indent=2,
     ) + "\n"
+    outputs[ROOT / ".gemini" / "policies" / "subagent-restrictions.toml"] = render_gemini_policies(agents)
 
     # 4. Chat Packs (ChatGPT Projects/GPTs & Gemini Gems)
     gtm_agents = [a for a in agents if "gtm" in a]
@@ -427,8 +534,11 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="Verify generated files match canonical/ without writing")
     args = parser.parse_args()
 
+    if not args.check:
+        sync_local_skills(check_only=False)
+
     outputs = build_outputs()
-    drift: list[Path] = []
+    drift: list[Path] = sync_local_skills(check_only=True) if args.check else []
     written = 0
 
     for path, content in outputs.items():

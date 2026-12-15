@@ -1,0 +1,11 @@
+{
+  "enquiry_id": "enq-synth-001",
+  "received_at": "2026-12-15T08:15:00Z",
+  "company_name": "Cedarline Roasters Trading LLC",
+  "contact_name": "Tariq Al-Mansoor",
+  "contact_email": "tariq@cedarline-roasters.invalid",
+  "channel": "website_form",
+  "consent_checkbox_checked": false,
+  "message": "We run 4 retail cafes and want POS + maybe some branding or SEO help before next quarter. Not sure on budget yet.",
+  "unknowns_present": ["exact POS register count", "budget range", "target go-live date", "marketing consent"]
+}

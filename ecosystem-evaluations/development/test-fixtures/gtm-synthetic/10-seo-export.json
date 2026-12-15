@@ -1,0 +1,11 @@
+{
+  "company": "qiq-ai",
+  "authorized_gsc_queries": [
+    { "query": "windows pos system dubai retail", "impressions": 420, "clicks": 19, "position": 8.4 },
+    { "query": "n8n workflow automation agency uae", "impressions": 310, "clicks": 14, "position": 11.2 },
+    { "query": "24/7 soc2 certified cloud managed hosting", "impressions": 680, "clicks": 3, "position": 24.0 }
+  ],
+  "verified_services": ["Software engineering", "AI & n8n automation", "CRM/ERP & BI", "QPOS (Windows POS)"],
+  "certifications_on_file": [],
+  "human_site_approval": false
+}

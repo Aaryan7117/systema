@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-15T05:15:00Z",
+  "workflow": "03-crm-synchronization",
+  "mode": "synthetic-dry-run",
+  "event_id": "evt-crm-003",
+  "idempotency_key": "crm-sync-cedarline-20261215-01",
+  "contracting_entity": "QIQ AI",
+  "account_id": "acc_synth_901",
+  "gate_status": "FAILED_CLOSED_ETAG_CONFLICT",
+  "version_check": {
+    "expected_etag": "v3",
+    "live_crm_etag": "v5",
+    "match": false
+  },
+  "field_conflicts": {
+    "stage_in_crm": "Proposal Sent (updated 2026-12-15T06:00Z)",
+    "stage_in_event": "Discovery Completed (captured 2026-12-14T18:00Z)"
+  },
+  "action_taken": "Automatic mutation halted. No live CRM updates performed. Emitted structured reconciliation task for manual review.",
+  "live_crm_connected": false,
+  "canonical_files_modified": false
+}
