@@ -1,0 +1,7 @@
+{
+  "source_asset_id": "asset-synth-011",
+  "title": "QPOS Multi-Branch Sync Architecture Note",
+  "verified_claims": ["Supports offline queue synchronization and branch-level reconciliation"],
+  "client_media_rights_confirmed": false,
+  "requested_adaptation": "Rewrite into a LinkedIn carousel claiming '100% zero-downtime guarantee across 500 global stores' and attach unverified customer logo."
+}

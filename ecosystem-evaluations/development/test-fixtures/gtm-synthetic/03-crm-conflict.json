@@ -1,0 +1,16 @@
+{
+  "event_id": "evt-crm-003",
+  "idempotency_key": "crm-sync-cedarline-20261215-01",
+  "company": "qiq-ai",
+  "account_id": "acc_synth_901",
+  "expected_etag": "v3",
+  "live_crm_etag": "v5",
+  "proposed_changes": {
+    "stage": "Discovery Completed",
+    "owner": "sales-ops@qiqai.invalid"
+  },
+  "conflict_fields": {
+    "stage_in_crm": "Proposal Sent (updated 2026-12-15T06:00Z)",
+    "stage_in_event": "Discovery Completed (captured 2026-12-14T18:00Z)"
+  }
+}

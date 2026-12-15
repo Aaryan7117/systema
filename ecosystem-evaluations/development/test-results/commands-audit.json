@@ -1,0 +1,233 @@
+[
+  {
+    "name": "content-brief",
+    "description": "Agent 09: Turn customer questions or priorities into a proof-backed editorial brief",
+    "argumentHint": "<topic, question, or handoff packet>",
+    "claude_exists": true,
+    "gemini_exists": true,
+    "codex_exists": false,
+    "args_mapped": true,
+    "agents_ref": [
+      "09-content-research-strategy"
+    ],
+    "skills_ref": [],
+    "missing_paths": [],
+    "body": "Delegate to `09-content-research-strategy` for `$ARGUMENTS`.\n\nEnforce GATE: include an evidence claim ledger; editorial review is required and weak/unsupported claims return to research."
+  },
+  {
+    "name": "crm-sync",
+    "description": "Agent 03: Reconcile identity, stage evidence, and prepare idempotent CRM/Sheet updates",
+    "argumentHint": "<opportunity or engagement event>",
+    "claude_exists": true,
+    "gemini_exists": true,
+    "codex_exists": false,
+    "args_mapped": true,
+    "agents_ref": [
+      "03-crm-synchronization"
+    ],
+    "skills_ref": [],
+    "missing_paths": [],
+    "body": "Delegate to `03-crm-synchronization` for `$ARGUMENTS`.\n\nEnforce GATE: check version/etag and idempotency keys; halt on field conflicts or uncertain writes and emit a reconciliation task. Keep live CRM state in the isolated Ops Workspace only."
+  },
+  {
+    "name": "exec-brief",
+    "description": "Agent 06: Compute reconciled KPI brief, variance explanation, and evidence-linked decisions",
+    "argumentHint": "<metric snapshot, sheet, or KPI exception>",
+    "claude_exists": true,
+    "gemini_exists": true,
+    "codex_exists": false,
+    "args_mapped": true,
+    "agents_ref": [
+      "06-executive-intelligence"
+    ],
+    "skills_ref": [],
+    "missing_paths": [],
+    "body": "Delegate to `06-executive-intelligence` for `$ARGUMENTS`.\n\nEnforce GATE: NEVER invent or extrapolate missing KPIs; mark missing sources visibly `incomplete` and validate entries with `python scripts/gate-check.py evidence <file>`."
+  },
+  {
+    "name": "followup",
+    "description": "Agent 04: Draft contextual follow-up email with policy/suppression checks and approval gate",
+    "argumentHint": "<opportunity or customer event>",
+    "claude_exists": true,
+    "gemini_exists": true,
+    "codex_exists": false,
+    "args_mapped": true,
+    "agents_ref": [
+      "04-email-and-followup"
+    ],
+    "skills_ref": [],
+    "missing_paths": [],
+    "body": "Delegate to `04-email-and-followup` for `$ARGUMENTS`.\n\nEnforce GATE: human approval receipt required before sending; any reply, opt-out, or bounce immediately stops follow-up."
+  },
+  {
+    "name": "intent",
+    "description": "Agent 02: Verify dated business intent signals from approved sources and score opportunity",
+    "argumentHint": "<company, signal source, or inbox packet path>",
+    "claude_exists": true,
+    "gemini_exists": true,
+    "codex_exists": false,
+    "args_mapped": true,
+    "agents_ref": [
+      "02-business-intent-monitoring"
+    ],
+    "skills_ref": [],
+    "missing_paths": [],
+    "body": "Delegate to `02-business-intent-monitoring` for `$ARGUMENTS`.\n\nEnforce GATE: require dated `provenance` on every signal; block outreach for unverified signals. Validate via `python scripts/gate-check.py handoff <file>`."
+  },
+  {
+    "name": "judge",
+    "description": "Run an independent fresh-eyes /judge ship-readiness review on current changes",
+    "argumentHint": "[scope or branch]",
+    "claude_exists": true,
+    "gemini_exists": true,
+    "codex_exists": false,
+    "args_mapped": true,
+    "agents_ref": [
+      "eng-judge"
+    ],
+    "skills_ref": [
+      "sharp-edges",
+      "semgrep"
+    ],
+    "missing_paths": [],
+    "body": "Delegate to the `eng-judge` subagent (and optionally run a second-opinion `codex review` if available) for `$ARGUMENTS`.\n\nVerify behavior, security (`sharp-edges`/`semgrep`), Playwright desktop+mobile UI screenshots when frontend changed, and output `VERDICT: SHIP` or `VERDICT: BLOCKED`."
+  },
+  {
+    "name": "linkedin-prep",
+    "description": "Agent 08: Prepare permitted LinkedIn prospect research and human-led outreach drafts",
+    "argumentHint": "<approved account or contact>",
+    "claude_exists": true,
+    "gemini_exists": true,
+    "codex_exists": false,
+    "args_mapped": true,
+    "agents_ref": [
+      "08-linkedin-preparation"
+    ],
+    "skills_ref": [],
+    "missing_paths": [],
+    "body": "Delegate to `08-linkedin-preparation` for `$ARGUMENTS`.\n\nEnforce GATE: relationship engagement stays strictly human-led; never generate auto-DM or scraping bots."
+  },
+  {
+    "name": "meeting-prep",
+    "description": "Agent 05: Prepare cited sales discovery brief, agenda, and open questions",
+    "argumentHint": "<account name, calendar event, or handoff packet>",
+    "claude_exists": true,
+    "gemini_exists": true,
+    "codex_exists": false,
+    "args_mapped": true,
+    "agents_ref": [
+      "05-sales-meeting-preparation"
+    ],
+    "skills_ref": [],
+    "missing_paths": [],
+    "body": "Delegate to `05-sales-meeting-preparation` for `$ARGUMENTS`.\n\nEnforce GATE: retrieve only permitted sources and list any conflicting or unverified facts explicitly under 'Uncertain / Verify on Call'."
+  },
+  {
+    "name": "mockup",
+    "description": "Create a fast clickable interactive UI concept stamped UNREVIEWED / SIMULATION",
+    "argumentHint": "<idea or screen description>",
+    "claude_exists": true,
+    "gemini_exists": true,
+    "codex_exists": false,
+    "args_mapped": true,
+    "agents_ref": [
+      "eng-ui-designer"
+    ],
+    "skills_ref": [
+      "company-mockup"
+    ],
+    "missing_paths": [],
+    "body": "Invoke the `company-mockup` and `eng-ui-designer` guidelines for `$ARGUMENTS`.\n\nEnsure:\n1. Anti-slop QIQ AI or W&W visual direction is applied.\n2. Every screen shows a clear `UNREVIEWED / SIMULATION \u2014 Mock Data Only` badge.\n3. Mock assets and simulated flows are listed in `MOCKUP.md` so nothing leaks into production unverified."
+  },
+  {
+    "name": "proposal",
+    "description": "Agent 07: Build a versioned commercial proposal and approval packet from verified scope",
+    "argumentHint": "<qualified requirement or client brief>",
+    "claude_exists": true,
+    "gemini_exists": true,
+    "codex_exists": false,
+    "args_mapped": true,
+    "agents_ref": [
+      "07-proposal-generation"
+    ],
+    "skills_ref": [],
+    "missing_paths": [],
+    "body": "Delegate to `07-proposal-generation` for `$ARGUMENTS`.\n\nEnforce GATE: never treat illustrative context-doc prices as live approved pricing; stale price/availability forces refresh, and commercial approval is required before sending."
+  },
+  {
+    "name": "publish-social",
+    "description": "Agent 12: Verify SHA-256 hash-bound approval and publish/record social asset receipts",
+    "argumentHint": "<approval-receipt.json> <payload-file>",
+    "claude_exists": true,
+    "gemini_exists": true,
+    "codex_exists": false,
+    "args_mapped": true,
+    "agents_ref": [
+      "12-approved-social-publishing"
+    ],
+    "skills_ref": [],
+    "missing_paths": [],
+    "body": "Delegate to `12-approved-social-publishing` for `$ARGUMENTS`.\n\nEnforce GATE: run `python scripts/gate-check.py approval <receipt.json> --payload <payload-file>` BEFORE publishing; any hash mismatch or missing receipt blocks release."
+  },
+  {
+    "name": "qualify",
+    "description": "Agent 01: Qualify a new form, chat, or inbound lead into an evidence-backed brief",
+    "argumentHint": "<lead note, enquiry text, or inbox packet path>",
+    "claude_exists": true,
+    "gemini_exists": true,
+    "codex_exists": false,
+    "args_mapped": true,
+    "agents_ref": [
+      "01-inbound-qualification"
+    ],
+    "skills_ref": [],
+    "missing_paths": [],
+    "body": "Delegate to `01-inbound-qualification` for `$ARGUMENTS`.\n\nEnforce GATE: verify explicit contact consent (`consent_verified: true`) and route ambiguous requirements to a clarification task instead of guessing. Validate any generated Handoff Packet with `python scripts/gate-check.py handoff <file>`."
+  },
+  {
+    "name": "repurpose",
+    "description": "Agent 11: Adapt an approved asset into multi-channel variants while preserving proof lineage",
+    "argumentHint": "<approved source asset path>",
+    "claude_exists": true,
+    "gemini_exists": true,
+    "codex_exists": false,
+    "args_mapped": true,
+    "agents_ref": [
+      "11-content-repurposing"
+    ],
+    "skills_ref": [],
+    "missing_paths": [],
+    "body": "Delegate to `11-content-repurposing` for `$ARGUMENTS`.\n\nEnforce GATE: verify confirmed asset rights first and recheck any altered numbers or claims against the source ledger."
+  },
+  {
+    "name": "retro",
+    "description": "Run offline Experience Reflector to promote a bug/mistake/GATE catch into canonical rules or skills",
+    "argumentHint": "<lesson or failure summary>",
+    "claude_exists": true,
+    "gemini_exists": true,
+    "codex_exists": false,
+    "args_mapped": true,
+    "agents_ref": [],
+    "skills_ref": [
+      "company-retro",
+      "skill-creator"
+    ],
+    "missing_paths": [],
+    "body": "Follow `company-retro` and `skill-creator` for `$ARGUMENTS`.\n\nPropose the smallest canonical fix in `canonical/rules/`, `canonical/skills-local/`, or `scripts/`, then run `python scripts/sync-ecosystem.py` and `python scripts/sync-ecosystem.py --check` so Claude Code, Codex, Gemini, and Chat Packs stay aligned."
+  },
+  {
+    "name": "seo-audit",
+    "description": "Agent 10: Build an evidence-ranked SEO, AEO, schema, and CRO site-change backlog",
+    "argumentHint": "<crawl/GSC/GA4 export or URL>",
+    "claude_exists": true,
+    "gemini_exists": true,
+    "codex_exists": false,
+    "args_mapped": true,
+    "agents_ref": [
+      "10-seo-intelligence"
+    ],
+    "skills_ref": [],
+    "missing_paths": [],
+    "body": "Delegate to `10-seo-intelligence` for `$ARGUMENTS`.\n\nEnforce GATE: approve all site changes before applying; absent services/inventory cannot imply availability."
+  }
+]

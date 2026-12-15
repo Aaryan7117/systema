@@ -1,0 +1,30 @@
+﻿
+=================================== ERRORS ====================================
+_ ERROR collecting .agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py _
+.agents\skills\ui-ux-pro-max\scripts\tests\test_catalog_refresh.py:13: in <module>
+    REPO = next(
+E   StopIteration
+_ ERROR collecting .agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py _
+.agents\skills\ui-ux-pro-max\scripts\tests\test_catalog_summary_line_endings.py:17: in <module>
+    REPO = next(
+E   StopIteration
+_ ERROR collecting .agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_tokens.py _
+.agents\skills\ui-ux-pro-max\scripts\tests\test_design_system_tokens.py:49: in <module>
+    REPO = next(
+E   StopIteration
+_ ERROR collecting .agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py _
+.agents\skills\ui-ux-pro-max\scripts\tests\test_relevance_evaluator.py:9: in <module>
+    ROOT = next(parent for parent in Path(__file__).resolve().parents
+E   StopIteration
+_ ERROR collecting .agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py _
+.agents\skills\ui-ux-pro-max\scripts\tests\test_skill_script_paths.py:25: in <module>
+    REPO = next(
+E   StopIteration
+=========================== short test summary info ===========================
+ERROR .agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py - St...
+ERROR .agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py
+ERROR .agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_tokens.py
+ERROR .agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py
+ERROR .agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!
+5 errors in 7.46s

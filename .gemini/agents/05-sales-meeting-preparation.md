@@ -1,7 +1,15 @@
 ---
 name: 05-sales-meeting-preparation
 description: "Agent 05: Sales meeting preparation. Retrieves permitted account history and evidence to produce a cited discovery brief, agenda, and open questions."
+kind: local
 model: gemini-2.5-flash
+tools:
+  - read_file
+  - write_file
+  - replace
+  - grep_search
+  - glob
+  - run_shell_command
 skills:
   - qiq-ww-core
   - sales-enablement

@@ -7,7 +7,8 @@ param(
 
     [switch]$WithSupabase,
     [switch]$NoSculta,
-    [switch]$LinkSkills
+    [switch]$LinkSkills,
+    [switch]$WithGtm
 )
 
 $ErrorActionPreference = "Stop"
@@ -16,6 +17,7 @@ $argsList = @("--target", $Target, "--company", $Company)
 if ($WithSupabase) { $argsList += "--with-supabase" }
 if ($NoSculta) { $argsList += "--no-sculta" }
 if ($LinkSkills) { $argsList += "--link-skills" }
+if ($WithGtm) { $argsList += "--with-gtm" }
 
 python "$scriptDir\init-project.py" @argsList
 exit $LASTEXITCODE

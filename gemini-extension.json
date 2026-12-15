@@ -89,6 +89,8 @@
       "command": "npx",
       "args": [
         "-y",
+        "-p",
+        "sculta-3d",
         "sculta-mcp"
       ],
       "description": "Optional headless 3D GLB + studio PNG generator (invoke via CLI/MCP only; GPL-3.0 boundary)"

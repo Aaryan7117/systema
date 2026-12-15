@@ -1,0 +1,22 @@
+# Phase 0 — Safe Baseline Record
+
+- **Recorded Timestamp:** `2026-12-15T10:38:00+05:30`
+- **Repository:** `C:\Users\HP\Desktop\systema`
+- **Starting Branch & Commit:** `main` @ `53f2defc701f1650d0fbadebc3da53f1eb2691a4` (`feat: initial QIQ AI & W&W cross-harness ecosystem, 62 skills, 17 agents, and handbook`)
+- **Starting `git status --short`:** `?? ecosystem-evaluations/` (0 modified tracked files)
+- **Starting Sync Check:** `SYNC CHECK PASS: 110 generated adapter files match canonical/.`
+- **Branch/Worktree Isolation Note:** Direct `git checkout -b` inside the workspace returned `Permission denied` on `.git/refs/heads/*.lock` due to sandbox `.git/` write protection. Therefore:
+  - Phases 2–6 execute strictly read-only against `C:\Users\HP\Desktop\systema` (writing only new evaluation artifacts under `ecosystem-evaluations/development/`).
+  - Phase 7–8 canonical refinements and regressions will execute inside an isolated Antigravity `Workspace: "branch"` worktree, preserving `main` (`53f2def`) and all baseline reports untouched.
+- **Preserved Baseline SHA-256 Fingerprints (16-hex prefix):**
+  - `agents/eng-scanner/evaluation-report.md`: `9e7673a81dcd31a9`
+  - `agents/eng-architect/evaluation-report.md`: `3925dbec1ce3b8ad`
+  - `agents/eng-builder/evaluation-report.md`: `ee3065cd05b2eb88`
+  - `agents/eng-judge/evaluation-report.md`: `6d1221071ae65af1`
+  - `agents/eng-ui-designer/evaluation-report.md`: `635d99ba8f8d1155`
+  - `department-workflows/pipeline-1/evaluation-report.md`: `a31b68c99eaf8e1a`
+  - `department-workflows/pipeline-2/evaluation-report.md`: `e355e7e9f2f1143a`
+  - `department-workflows/workflow-3-retro/evaluation-report.md`: `4d9ecb5fba8c3e3b`
+  - `department-workflows/workflow-4-init-project/evaluation-report.md`: `a3b3a97de60a71f5`
+  - `test-results/summary.md`: `8ac8af54678572bd`
+  - `refinement-log/README.md`: `cb7d7b3bfb3e2aa2`

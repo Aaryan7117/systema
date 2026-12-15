@@ -1,0 +1,26 @@
+{
+  "packet_id": "pkt-meridian-01",
+  "created_at": "2026-12-15T05:36:00Z",
+  "source_system": "gemini-gem",
+  "company": "joint",
+  "target_agent": "05-sales-meeting-preparation",
+  "summary": "Meridian B2B Logistics verified hiring 2 Operations Automation Engineers for ERP-to-warehouse sync in UAE market.",
+  "provenance": [
+    {
+      "source": "https://careers.meridian-logistics.invalid/jobs/ops-auto",
+      "verified_at": "2026-12-14",
+      "confidence": "verified"
+    }
+  ],
+  "unknowns": [
+    "Exact CRM system currently deployed",
+    "Internal budget limits for QIQ AI automation modules"
+  ],
+  "consent_verified": true,
+  "payload": {
+    "target_entity": "Meridian B2B Logistics",
+    "market": "UAE",
+    "signal_id": "sig-01",
+    "claim": "Hiring 2 Operations Automation Engineers for ERP-to-warehouse sync"
+  }
+}

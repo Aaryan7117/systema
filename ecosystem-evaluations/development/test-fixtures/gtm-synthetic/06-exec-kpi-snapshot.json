@@ -1,0 +1,14 @@
+{
+  "period": "2026-12-01 to 2026-12-14",
+  "company": "joint",
+  "verified_metrics": {
+    "qualified_inquiries_crm": 14,
+    "proposals_sent": 5,
+    "closed_won": 2,
+    "recognized_retainer_usd": 12000
+  },
+  "missing_sources": [
+    "GA4 qualified organic sessions export (connector token expired)",
+    "QPOS active terminal retention CSV (not yet reconciled for December)"
+  ]
+}

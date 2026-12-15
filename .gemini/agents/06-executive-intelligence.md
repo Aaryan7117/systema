@@ -1,7 +1,13 @@
 ---
 name: 06-executive-intelligence
 description: "Agent 06: Executive intelligence. Calculates agreed KPIs from reconciled metric snapshots, explains deltas, and connects decisions to traceable evidence."
+kind: local
 model: gemini-2.5-pro
+tools:
+  - read_file
+  - grep_search
+  - glob
+  - run_shell_command
 skills:
   - qiq-ww-core
   - analytics

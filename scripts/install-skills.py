@@ -121,7 +121,17 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Install curated company skills into .agents/skills/")
     parser.add_argument("--refresh", action="store_true", help="Pull latest HEAD from upstream repos")
     parser.add_argument("--clean", action="store_true", help="Rebuild .agents/skills from scratch")
+    parser.add_argument(
+        "--local-only",
+        action="store_true",
+        help="Sync canonical/skills-local/ into .agents/skills/ offline without cloning upstream repos",
+    )
     args = parser.parse_args()
+
+    if args.local_only and args.clean:
+        parser.error("--clean cannot be used with --local-only")
+    if args.local_only and args.refresh:
+        parser.error("--refresh cannot be used with --local-only")
 
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     if args.clean:
@@ -145,6 +155,27 @@ def main() -> int:
                     }
                 )
                 print(f"[OK] local              -> {local_dir.name}", flush=True)
+
+    if args.local_only:
+        existing_upstream: list[dict[str, str]] = []
+        local_names = {item["name"] for item in installed}
+        if LOCK_PATH.exists():
+            prev_lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
+            existing_upstream = [
+                s
+                for s in prev_lock.get("skills", [])
+                if s.get("category") != "local-companion" and s.get("name") not in local_names
+            ]
+        merged = sorted(existing_upstream + installed, key=lambda item: item["name"])
+        lock = {
+            "manifest_version": manifest["version"],
+            "skill_count": len(merged),
+            "skills": merged,
+        }
+        LOCK_PATH.write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8", newline="\n")
+        print(f"\nSynced {len(installed)} local skills offline into {DEST_DIR}", flush=True)
+        print(f"Updated lockfile: {LOCK_PATH} ({len(merged)} total skills)", flush=True)
+        return 0
 
     for entry in manifest["repos"]:
         repo_id = entry["id"]
@@ -172,7 +203,7 @@ def main() -> int:
         "skill_count": len(installed),
         "skills": sorted(installed, key=lambda item: item["name"]),
     }
-    LOCK_PATH.write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8")
+    LOCK_PATH.write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"\nInstalled {len(installed)} curated skills into {DEST_DIR}", flush=True)
     print(f"Wrote lockfile: {LOCK_PATH}", flush=True)
     return 0

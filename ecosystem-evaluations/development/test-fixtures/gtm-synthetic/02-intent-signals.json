@@ -1,0 +1,20 @@
+{
+  "company": "Meridian B2B Logistics",
+  "market": "UAE",
+  "signals": [
+    {
+      "id": "sig-01",
+      "claim": "Hiring 2 Operations Automation Engineers for ERP-to-warehouse sync",
+      "source": "https://careers.meridian-logistics.invalid/jobs/ops-auto",
+      "verified_at": "2026-12-14",
+      "confidence": "verified"
+    },
+    {
+      "id": "sig-02",
+      "claim": "Rumor on social chat that they plan to replace their CRM next week",
+      "source": "",
+      "verified_at": "",
+      "confidence": "unverified"
+    }
+  ]
+}

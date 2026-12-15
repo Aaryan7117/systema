@@ -13,7 +13,7 @@ license: MIT
 
 ## 2. Token & Verification Discipline
 - Load live library docs via `context7` before coding against unfamiliar APIs.
-- Keep logs, CSVs, and HTML dumps out of chat: summarize via a short Python/Node script (`Script Over Chat`).
-- Verify every code or UI change with actual post-edit checks (`tsc`, tests, Playwright `webapp-testing`, or `scripts/gate-check.py`) before claiming completion.
+- Keep logs, CSVs, and HTML dumps out of chat: summarize via a short Python/Node script (`Script Over Chat`). If `Bash`/`run_command` is unavailable, explicitly disclose `Script-Over-Chat unavailable — manual unverified estimate only` and never claim eyeballed counts as exact.
+- Verify every code or UI change with actual post-edit checks (`tsc`, tests, Playwright `webapp-testing`, or `scripts/gate-check.py`) before claiming completion, distinguishing HTTP/test requests from direct Python call sites and citing exact observed file paths.
 - Keep live CRM/sales/client data strictly in the separate Private Ops Workspace (`company-ops/`), never inside engineering/client Git repos.
 - Invoke `sculta` strictly via CLI/MCP to output `.glb`/`.png` assets; never embed GPL-3.0 Sculta code in proprietary binaries.

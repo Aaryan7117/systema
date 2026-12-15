@@ -1,7 +1,15 @@
 ---
 name: 03-crm-synchronization
 description: "Agent 03: CRM synchronization. Reconciles identity, field ownership and stage evidence to perform authorized, idempotent CRM updates with write receipts."
+kind: local
 model: gemini-2.5-flash-lite
+tools:
+  - read_file
+  - write_file
+  - replace
+  - grep_search
+  - glob
+  - run_shell_command
 skills:
   - qiq-ww-core
   - revops

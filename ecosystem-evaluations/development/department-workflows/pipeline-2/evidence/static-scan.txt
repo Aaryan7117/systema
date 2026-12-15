@@ -1,0 +1,1 @@
+﻿STATIC_SCAN_PASS: 0 forbidden sinks or transition:all hits

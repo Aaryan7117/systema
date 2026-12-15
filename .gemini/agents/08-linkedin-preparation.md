@@ -1,7 +1,15 @@
 ---
 name: 08-linkedin-preparation
 description: "Agent 08: LinkedIn preparation. Prepares permitted prospect research, personalized message drafts, and content touchpoints for human-led relationship building."
+kind: local
 model: gemini-2.5-flash
+tools:
+  - read_file
+  - write_file
+  - replace
+  - grep_search
+  - glob
+  - run_shell_command
 skills:
   - qiq-ww-core
   - copywriting

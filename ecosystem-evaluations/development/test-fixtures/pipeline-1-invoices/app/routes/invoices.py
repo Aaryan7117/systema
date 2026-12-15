@@ -1,0 +1,40 @@
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
+
+from app.services.ledger import apply_credit_note, create_invoice, get_invoice
+
+router = APIRouter(prefix="/invoices", tags=["invoices"])
+
+
+class CreateInvoiceRequest(BaseModel):
+    account_id: str
+    subtotal: float = Field(gt=0)
+    currency: str = "USD"
+
+
+class ApplyCreditRequest(BaseModel):
+    amount: float = Field(gt=0)
+    note: str = "credit_adjustment"
+
+
+@router.post("", status_code=201)
+def create_invoice_route(payload: CreateInvoiceRequest) -> dict:
+    return create_invoice(payload.account_id, payload.subtotal, payload.currency)
+
+
+@router.get("/{invoice_id}")
+def get_invoice_route(invoice_id: str) -> dict:
+    invoice = get_invoice(invoice_id)
+    if not invoice:
+        raise HTTPException(status_code=404, detail="Invoice not found")
+    return invoice
+
+
+@router.post("/{invoice_id}/apply-credit")
+def apply_credit_route(invoice_id: str, payload: ApplyCreditRequest) -> dict:
+    try:
+        return apply_credit_note(invoice_id, payload.amount, payload.note)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="Invoice not found") from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc

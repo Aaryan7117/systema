@@ -17,6 +17,25 @@ from pathlib import Path
 
 VALID_SOURCES = {"chatgpt", "gemini-gem", "claude-code", "codex", "gemini-cli", "human"}
 VALID_COMPANIES = {"qiq-ai", "wandw", "joint"}
+VALID_AGENTS = (
+    "01-inbound-qualification",
+    "02-business-intent-monitoring",
+    "03-crm-synchronization",
+    "04-email-and-followup",
+    "05-sales-meeting-preparation",
+    "06-executive-intelligence",
+    "07-proposal-generation",
+    "08-linkedin-preparation",
+    "09-content-research-strategy",
+    "10-seo-intelligence",
+    "11-content-repurposing",
+    "12-approved-social-publishing",
+    "eng-architect",
+    "eng-builder",
+    "eng-judge",
+    "eng-scanner",
+    "eng-ui-designer",
+)
 VALID_CONFIDENCE = {"verified", "reported", "proposed"}
 VALID_EVIDENCE_SOURCES = {
     "repo",
@@ -65,6 +84,8 @@ def validate_handoff(data: dict) -> list[str]:
         errors.append(f"Invalid source_system: {data['source_system']}")
     if data["company"] not in VALID_COMPANIES:
         errors.append(f"Invalid company: {data['company']}")
+    if data["target_agent"] not in VALID_AGENTS:
+        errors.append(f"Invalid target_agent: {data['target_agent']}")
     if not isinstance(data["provenance"], list) or len(data["provenance"]) == 0:
         errors.append("provenance must be a non-empty list")
     else:
@@ -83,6 +104,8 @@ def validate_handoff(data: dict) -> list[str]:
         errors.append("payload must be an object")
     if str(data["target_agent"]).startswith("01") and data.get("consent_verified") is not True:
         errors.append("Agent 01 GATE failed: consent_verified must be true")
+    elif data.get("consent_verified") is False:
+        errors.append("Consent GATE failed: consent_verified is false")
     return errors
 
 
@@ -158,6 +181,18 @@ def run_self_test() -> int:
         bad_consent = dict(valid_handoff, target_agent="01-inbound-qualification", consent_verified=False)
         assert validate_handoff(bad_consent), "Missing consent must fail for Agent 01"
 
+        bad_target = dict(valid_handoff, target_agent="02-solution-architect")
+        target_errs = validate_handoff(bad_target)
+        assert target_errs and any("Invalid target_agent" in e for e in target_errs), (
+            "Unknown target_agent must fail closed"
+        )
+
+        any_false_consent = dict(valid_handoff, target_agent="03-crm-synchronization", consent_verified=False)
+        consent_errs = validate_handoff(any_false_consent)
+        assert consent_errs and any("Consent GATE failed" in e for e in consent_errs), (
+            "Explicit consent_verified=false must fail closed for any target_agent"
+        )
+
         valid_evidence = {
             "entry_id": "ev-001",
             "claim": "LCP measured at 1.9s on staging",
@@ -187,7 +222,7 @@ def run_self_test() -> int:
         errs = validate_approval(receipt, payload)
         assert errs and "Hash-bind GATE failed" in errs[0], "Tampered payload must fail hash check"
 
-    print("SELF-TEST PASS: all 7 handoff, evidence, consent, and SHA-256 hash-bind assertions passed.")
+    print("SELF-TEST PASS: all 9 handoff, target_agent, evidence, consent, and SHA-256 hash-bind assertions passed.")
     return 0
 
 

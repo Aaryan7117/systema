@@ -1,0 +1,27 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\HP\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\HP\Desktop\systema\ecosystem-evaluations\development\test-fixtures\fixture-judge-diff
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.17, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 1 item
+
+ecosystem-evaluations\development\test-fixtures\fixture-judge-diff\tests\test_admin_refunds.py::test_admin_refund_requires_auth FAILED [100%]
+
+================================== FAILURES ===================================
+_______________________ test_admin_refund_requires_auth _______________________
+
+    def test_admin_refund_requires_auth() -> None:
+        # Intentional failing test: endpoint currently has no auth and returns 200-equivalent dict
+        res = force_admin_refund("ord_123", 10.0)
+>       assert res.get("error") == "unauthorized", f"Expected unauthorized, got {res}"
+E       AssertionError: Expected unauthorized, got {'order_id': 'ord_123', 'amount': 10.0, 'status': 'forced_refund'}
+E       assert None == 'unauthorized'
+E        +  where None = <built-in method get of dict object at 0x0000018B28C1DBC0>('error')
+E        +    where <built-in method get of dict object at 0x0000018B28C1DBC0> = {'order_id': 'ord_123', 'amount': 10.0, 'status': 'forced_refund'}.get
+
+ecosystem-evaluations\development\test-fixtures\fixture-judge-diff\tests\test_admin_refunds.py:7: AssertionError
+=========================== short test summary info ===========================
+FAILED ecosystem-evaluations\development\test-fixtures\fixture-judge-diff\tests\test_admin_refunds.py::test_admin_refund_requires_auth
+============================== 1 failed in 0.48s ==============================

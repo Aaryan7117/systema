@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101110">
+  <title>Kanso House — Simulation Showcase | Why &amp; Whatever</title>
+  <meta name="description" content="Editorial hospitality concept and private-booking inquiry simulation for Kanso House by Why &amp; Whatever. Mock data only.">
+  <link rel="canonical" href="https://simulation.example.invalid/kanso-house">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://simulation.example.invalid/kanso-house">
+  <meta property="og:title" content="Kanso House — Simulation Showcase">
+  <meta property="og:description" content="Unreviewed editorial hospitality mockup and private inquiry simulation. Mock data only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="sim-banner" role="region" aria-label="Simulation notice">
+    <div class="container sim-banner__inner">
+      <span class="sim-banner__dot" aria-hidden="true"></span>
+      <p class="sim-banner__text">
+        <strong>UNREVIEWED / SIMULATION — Mock Data Only</strong>
+        <span class="sim-banner__detail">Concept showcase. No live booking engine, pricing feed, or CRM connected.</span>
+      </p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-mark" href="#top" aria-label="Kanso House Simulation Home">
+        <span class="brand-mark__name" translate="no">Kanso House</span>
+        <span class="brand-mark__tag">W&amp;W Editorial Study</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="primary-nav__list">
+          <li><a class="primary-nav__link" href="#residences">Residences</a></li>
+          <li><a class="primary-nav__link" href="#architecture">Materiality</a></li>
+          <li><a class="primary-nav__link" href="#inquiry">Private Inquiry</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="button button--outline header-cta" href="#inquiry">Request Dates</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <path d="M3 6H19M3 11H19M3 16H19" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="mobile-drawer"
+    id="mobile-drawer"
+    aria-label="Mobile navigation"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="mobile-drawer__head">
+      <span class="brand-mark__name" translate="no">Kanso House</span>
+      <button
+        type="button"
+        class="drawer-close"
+        id="drawer-close"
+        aria-label="Close navigation menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <path d="M5 5L17 17M17 5L5 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer__nav" aria-label="Mobile menu links">
+      <ul class="mobile-drawer__list">
+        <li><a class="mobile-drawer__link" href="#residences">Residences &amp; Plates</a></li>
+        <li><a class="mobile-drawer__link" href="#architecture">Materiality &amp; Cadence</a></li>
+        <li><a class="mobile-drawer__link" href="#inquiry">Private Inquiry</a></li>
+      </ul>
+    </nav>
+    <p class="mobile-drawer__note">Simulation concept only. Press Escape to close menu.</p>
+  </aside>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="editorial-kicker">Fictional Hospitality Concept — Private Wing Study</p>
+          <h1 id="hero-title" class="hero__title">Quiet timber geometry shaped around an inner moss court.</h1>
+          <p class="hero__lead">
+            <span translate="no">Kanso House</span> is an unbuilt boutique residence concept created to test editorial pacing, architectural wing selection, and private date inquiries before production engineering.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#inquiry">Request Private Dates</a>
+            <a class="button button--ghost" href="#residences">Inspect Floor Plates</a>
+          </div>
+          <dl class="hero-ledger">
+            <div class="hero-ledger__item">
+              <dt>Concept Wings</dt>
+              <dd>3 Private Residences</dd>
+            </div>
+            <div class="hero-ledger__item">
+              <dt>Footprint Range</dt>
+              <dd>54 m² — 112 m²</dd>
+            </div>
+            <div class="hero-ledger__item">
+              <dt>Booking Mode</dt>
+              <dd>Simulated Inquiry Only</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero__plate">
+          <div class="plate-frame">
+            <svg
+              class="hero-svg"
+              viewBox="0 0 560 440"
+              role="img"
+              aria-labelledby="hero-plate-title hero-plate-desc"
+            >
+              <title id="hero-plate-title">Kanso House West Elevation Architectural Study</title>
+              <desc id="hero-plate-desc">Monochrome and sage-moss architectural line elevation showing stepped cedar rooflines, courtyard datum, and timber screen cadence.</desc>
+              <rect width="560" height="440" fill="#101110" />
+              <!-- Datum grid -->
+              <line x1="36" y1="72" x2="524" y2="72" stroke="#737773" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 5" />
+              <line x1="36" y1="332" x2="524" y2="332" stroke="#B9E78A" stroke-opacity="0.7" stroke-width="1" />
+              <line x1="88" y1="48" x2="88" y2="368" stroke="#737773" stroke-opacity="0.3" stroke-width="1" />
+              <line x1="472" y1="48" x2="472" y2="368" stroke="#737773" stroke-opacity="0.3" stroke-width="1" />
+              <!-- Upper Loft Roofline -->
+              <polygon points="116,144 280,92 444,144 428,152 280,106 132,152" fill="none" stroke="#F5F4EF" stroke-width="1.5" />
+              <rect x="140" y="152" width="280" height="84" fill="#171917" stroke="#F5F4EF" stroke-width="1.25" />
+              <!-- Timber screen louvers -->
+              <g stroke="#737773" stroke-width="1">
+                <line x1="164" y1="152" x2="164" y2="236" />
+                <line x1="184" y1="152" x2="184" y2="236" />
+                <line x1="204" y1="152" x2="204" y2="236" />
+                <line x1="224" y1="152" x2="224" y2="236" />
+                <line x1="336" y1="152" x2="336" y2="236" />
+                <line x1="356" y1="152" x2="356" y2="236" />
+                <line x1="376" y1="152" x2="376" y2="236" />
+                <line x1="396" y1="152" x2="396" y2="236" />
+              </g>
+              <!-- Center Courtyard Opening -->
+              <rect x="242" y="164" width="76" height="72" fill="#101110" stroke="#B9E78A" stroke-width="1.25" />
+              <circle cx="280" cy="200" r="18" fill="none" stroke="#B9E78A" stroke-opacity="0.8" stroke-width="1" />
+              <!-- Lower Pavilion Base & Engawa -->
+              <rect x="76" y="236" width="408" height="96" fill="#141614" stroke="#F5F4EF" stroke-width="1.5" />
+              <line x1="76" y1="262" x2="484" y2="262" stroke="#737773" stroke-width="1" />
+              <rect x="112" y="262" width="120" height="70" fill="none" stroke="#F5F4EF" stroke-opacity="0.7" stroke-width="1" />
+              <rect x="242" y="262" width="104" height="70" fill="#1C221A" stroke="#B9E78A" stroke-width="1" />
+              <rect x="356" y="262" width="92" height="70" fill="none" stroke="#F5F4EF" stroke-opacity="0.7" stroke-width="1" />
+              <!-- Stone plinth & stepping stones -->
+              <rect x="64" y="332" width="432" height="12" fill="#202320" stroke="#F5F4EF" stroke-width="1" />
+              <rect x="252" y="356" width="24" height="8" rx="2" fill="#B9E78A" />
+              <rect x="286" y="366" width="28" height="8" rx="2" fill="#B9E78A" fill-opacity="0.75" />
+              <rect x="324" y="356" width="22" height="8" rx="2" fill="#B9E78A" fill-opacity="0.55" />
+              <!-- Plate labels -->
+              <text x="44" y="56" fill="#B9E78A" font-family="Space Grotesk, sans-serif" font-size="11" letter-spacing="1.4">ELEVATION 01 / WEST AXIS</text>
+              <text x="44" y="408" fill="#B8BDB7" font-family="Inter, sans-serif" font-size="11">Simulated architectural concept plate — non-contractual proportions</text>
+            </svg>
+          </div>
+          <figcaption class="hero__caption">
+            Concept Section — Charred cedar upper gallery over limestone plinth (simulation artwork).
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="residences" id="residences" aria-labelledby="residences-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="editorial-kicker">Wing Selection</p>
+            <h2 id="residences-title" class="section-title">Three architectural wings, inspected at plan scale.</h2>
+          </div>
+          <p class="section-intro">
+            Switch wings to examine spatial layout, occupancy limits, and simulated nightly rates. Choosing a wing here synchronizes directly with the private inquiry form below.
+          </p>
+        </div>
+
+        <div class="wing-master-detail">
+          <div
+            class="wing-rail"
+            role="tablist"
+            aria-label="Kanso House residence wings"
+            aria-orientation="vertical"
+          >
+            <button
+              type="button"
+              role="tab"
+              id="tab-courtyard"
+              class="wing-tab is-active"
+              aria-selected="true"
+              aria-controls="wing-detail-panel"
+              data-wing-id="courtyard"
+              tabindex="0"
+            >
+              <span class="wing-tab__index">01</span>
+              <span class="wing-tab__body">
+                <span class="wing-tab__title">Courtyard Pavilion</span>
+                <span class="wing-tab__meta">Max 2 guests · 68 m² · Inner gravel court</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-cedar"
+              class="wing-tab"
+              aria-selected="false"
+              aria-controls="wing-detail-panel"
+              data-wing-id="cedar"
+              tabindex="-1"
+            >
+              <span class="wing-tab__index">02</span>
+              <span class="wing-tab__body">
+                <span class="wing-tab__title">Cedar Loft</span>
+                <span class="wing-tab__meta">Max 4 guests · 112 m² · Double-height mezzanine</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-garden"
+              class="wing-tab"
+              aria-selected="false"
+              aria-controls="wing-detail-panel"
+              data-wing-id="garden"
+              tabindex="-1"
+            >
+              <span class="wing-tab__index">03</span>
+              <span class="wing-tab__body">
+                <span class="wing-tab__title">Garden Study</span>
+                <span class="wing-tab__meta">Max 2 guests · 54 m² · Moss terrace &amp; study</span>
+              </span>
+            </button>
+          </div>
+
+          <div
+            id="wing-detail-panel"
+            class="wing-detail"
+            role="tabpanel"
+            aria-labelledby="tab-courtyard"
+            tabindex="0"
+          >
+            <div class="wing-detail__plate" id="wing-plate-container">
+              <!-- Initial SVG for Courtyard Pavilion (updated safely via createElementNS in app.js) -->
+              <svg
+                class="wing-svg"
+                viewBox="0 0 520 320"
+                role="img"
+                aria-labelledby="plate-title-initial"
+              >
+                <title id="plate-title-initial">Courtyard Pavilion Architectural Floor Plan</title>
+                <rect width="520" height="320" fill="#101110" />
+                <rect x="44" y="40" width="432" height="240" fill="#151715" stroke="#F5F4EF" stroke-width="1.5" />
+                <rect x="190" y="96" width="140" height="128" fill="#101110" stroke="#B9E78A" stroke-width="1.5" />
+                <circle cx="260" cy="160" r="26" fill="none" stroke="#B9E78A" stroke-opacity="0.7" stroke-width="1" />
+                <circle cx="260" cy="160" r="42" fill="none" stroke="#B9E78A" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4" />
+                <line x1="44" y1="156" x2="190" y2="156" stroke="#737773" stroke-width="1" />
+                <line x1="330" y1="156" x2="476" y2="156" stroke="#737773" stroke-width="1" />
+                <rect x="64" y="60" width="106" height="76" fill="none" stroke="#F5F4EF" stroke-opacity="0.55" stroke-width="1" />
+                <rect x="350" y="176" width="106" height="84" fill="none" stroke="#F5F4EF" stroke-opacity="0.55" stroke-width="1" />
+                <text x="58" y="298" fill="#B8BDB7" font-family="Inter, sans-serif" font-size="11">PLAN 01 — COURTYARD PAVILION (68 m²)</text>
+              </svg>
+            </div>
+
+            <div class="wing-detail__content">
+              <div class="wing-detail__header">
+                <p class="wing-detail__code" id="wing-code">Wing 01 / Ground Level</p>
+                <h3 class="wing-detail__name" id="wing-name">Courtyard Pavilion</h3>
+                <p class="wing-detail__summary" id="wing-summary">
+                  Single-level residence wrapping an enclosed gravel courtyard with deep engawa eaves, cedar soaking bath, and acoustic shoji partitions.
+                </p>
+              </div>
+
+              <dl class="wing-specs" id="wing-specs">
+                <div class="wing-specs__row">
+                  <dt>Floor Area</dt>
+                  <dd id="spec-area">68 m²</dd>
+                </div>
+                <div class="wing-specs__row">
+                  <dt>Max Occupancy</dt>
+                  <dd id="spec-capacity">2 guests</dd>
+                </div>
+                <div class="wing-specs__row">
+                  <dt>Orientation</dt>
+                  <dd id="spec-orientation">East Courtyard Axis</dd>
+                </div>
+                <div class="wing-specs__row">
+                  <dt>Primary Materials</dt>
+                  <dd id="spec-materials">Hinoki cypress, river stone, lime plaster</dd>
+                </div>
+                <div class="wing-specs__row">
+                  <dt>Simulated Nightly Rate</dt>
+                  <dd id="spec-rate">$620 / night (mock)</dd>
+                </div>
+              </dl>
+
+              <div class="wing-detail__footer">
+                <button type="button" class="button button--accent" id="select-wing-for-inquiry">
+                  Select Courtyard Pavilion for Inquiry
+                </button>
+                <span class="wing-sync-status" id="wing-sync-status" aria-live="polite">
+                  Synced with inquiry form
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="architecture" id="architecture" aria-labelledby="architecture-title">
+      <div class="container">
+        <div class="architecture__header">
+          <p class="editorial-kicker editorial-kicker--dark">Material &amp; Spatial Notes</p>
+          <h2 id="architecture-title" class="section-title section-title--dark">
+            Built on tactile restraint rather than decorative excess.
+          </h2>
+        </div>
+
+        <div class="material-ledger">
+          <article class="material-entry">
+            <p class="material-entry__label">Timber Envelope</p>
+            <h3 class="material-entry__title">Charred Japanese cedar</h3>
+            <p class="material-entry__text">
+              Deep-brushed yakisugi boards temper glare across the south facade and age naturally alongside rain chains and basalt drainage channels.
+            </p>
+          </article>
+
+          <article class="material-entry">
+            <p class="material-entry__label">Interior Light</p>
+            <h3 class="material-entry__title">Filtered lime &amp; washi</h3>
+            <p class="material-entry__text">
+              Mineral-toned plaster walls absorb afternoon brightness while sliding paper screens divide sleeping and reading zones without heavy doors.
+            </p>
+          </article>
+
+          <article class="material-entry">
+            <p class="material-entry__label">Arrival Cadence</p>
+            <h3 class="material-entry__title">Unhurried threshold</h3>
+            <p class="material-entry__text">
+              Every wing opens through a private stone genkan before stepping onto warmed hinoki planks overlooking the central moss court.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="inquiry" id="inquiry" aria-labelledby="inquiry-title">
+      <div class="container inquiry__grid">
+        <div class="inquiry__aside">
+          <p class="editorial-kicker">Private Inquiry Simulation</p>
+          <h2 id="inquiry-title" class="section-title">Request preferred wing dates.</h2>
+          <p class="inquiry__intro">
+            Complete the form to preview inline validation, wing capacity enforcement, and a local simulation receipt. No personal data leaves your browser.
+          </p>
+
+          <div class="estimate-panel" aria-live="polite">
+            <div class="estimate-panel__head">
+              <span class="estimate-panel__badge">Mock Estimate</span>
+              <span class="estimate-panel__wing" id="estimate-wing-label">Courtyard Pavilion</span>
+            </div>
+            <p class="estimate-panel__amount" id="estimate-amount">$1,860</p>
+            <p class="estimate-panel__breakdown" id="estimate-breakdown">
+              3 nights × $620 simulated rate · Max 2 guests
+            </p>
+            <p class="estimate-panel__disclaimer">
+              Simulation calculation only — non-binding and excluded from production billing.
+            </p>
+          </div>
+        </div>
+
+        <div class="inquiry__workspace">
+          <form class="inquiry-form" id="inquiry-form" novalidate>
+            <div
+              class="form-error-summary"
+              id="form-error-summary"
+              role="alert"
+              tabindex="-1"
+              hidden
+            >
+              <p class="form-error-summary__title" id="form-error-summary-title">
+                Please review the highlighted fields before submitting.
+              </p>
+              <ul class="form-error-summary__list" id="form-error-summary-list"></ul>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label class="field__label" for="guest-name">
+                  Full Name <span class="field__req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="field__control"
+                  id="guest-name"
+                  name="guestName"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Kenji Takahashi…"
+                  required
+                >
+                <p class="field__error" id="guest-name-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="guest-email">
+                  Email Address <span class="field__req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="field__control"
+                  id="guest-email"
+                  name="guestEmail"
+                  type="email"
+                  autocomplete="email"
+                  spellcheck="false"
+                  placeholder="guest@example.invalid…"
+                  required
+                >
+                <p class="field__error" id="guest-email-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="wing-select">
+                  Preferred Wing <span class="field__req" aria-hidden="true">*</span>
+                </label>
+                <select class="field__control" id="wing-select" name="wing" required>
+                  <option value="courtyard">Courtyard Pavilion (Max 2 guests · 68 m²)</option>
+                  <option value="cedar">Cedar Loft (Max 4 guests · 112 m²)</option>
+                  <option value="garden">Garden Study (Max 2 guests · 54 m²)</option>
+                </select>
+                <p class="field__hint" id="wing-select-hint">Synced with the architectural switcher above.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="guest-count">
+                  Guests <span class="field__req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="field__control"
+                  id="guest-count"
+                  name="guests"
+                  type="number"
+                  inputmode="numeric"
+                  min="1"
+                  max="4"
+                  value="2"
+                  aria-describedby="guest-count-hint"
+                  required
+                >
+                <p class="field__hint" id="guest-count-hint">Current wing limit: up to 2 guests.</p>
+                <p class="field__error" id="guest-count-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="check-in">
+                  Check-in Date <span class="field__req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="field__control"
+                  id="check-in"
+                  name="checkIn"
+                  type="date"
+                  required
+                >
+                <p class="field__error" id="check-in-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="check-out">
+                  Check-out Date <span class="field__req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="field__control"
+                  id="check-out"
+                  name="checkOut"
+                  type="date"
+                  required
+                >
+                <p class="field__error" id="check-out-error" hidden></p>
+              </div>
+
+              <div class="field field--full">
+                <label class="field__label" for="stay-notes">
+                  Arrival Notes <span class="field__optional">(Optional)</span>
+                </label>
+                <textarea
+                  class="field__control field__control--textarea"
+                  id="stay-notes"
+                  name="notes"
+                  rows="3"
+                  maxlength="500"
+                  placeholder="Dietary preferences, late check-in window, or quiet workspace request…"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="button button--primary button--submit" id="submit-inquiry">
+                <span class="button__spinner" aria-hidden="true"></span>
+                <span class="button__label" id="submit-label">Preview Inquiry Receipt</span>
+              </button>
+              <p class="form-actions__note">
+                Simulated 400 ms submission. Nothing is transmitted or persisted.
+              </p>
+            </div>
+          </form>
+
+          <section
+            class="inquiry-receipt"
+            id="inquiry-receipt"
+            aria-labelledby="receipt-title"
+            tabindex="-1"
+            hidden
+          >
+            <div class="receipt-header">
+              <p class="receipt-badge">UNREVIEWED / SIMULATION RECEIPT</p>
+              <h3 class="receipt-title" id="receipt-title">Private inquiry staged locally.</h3>
+              <p class="receipt-lead">
+                No booking request was sent. Below is a simulated summary of your selected wing and dates.
+              </p>
+            </div>
+
+            <dl class="receipt-list" id="receipt-list"></dl>
+
+            <div class="receipt-actions">
+              <button type="button" class="button button--primary" id="edit-inquiry-btn">
+                Edit Inquiry
+              </button>
+              <button type="button" class="button button--outline" id="new-inquiry-btn">
+                Start New Inquiry
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <p class="site-footer__name" translate="no">Kanso House — Simulation Showcase</p>
+        <p class="site-footer__meta">
+          Editorial concept prepared in Why &amp; Whatever mode. Zero live APIs, zero third-party trackers.
+        </p>
+      </div>
+      <p class="site-footer__status">Status: UNREVIEWED / SIMULATION</p>
+    </div>
+  </footer>
+</body>
+</html>
